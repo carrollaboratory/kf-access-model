@@ -28899,14 +28899,6 @@ slots:
     domain_of:
     - KFStudy
     range: string
-  is_proband:
-    name: is_proband
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/is_proband
-    description: Whether this Participant is the proband of their Family.
-    title: Is Proband
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:is_proband
-    range: boolean
   affected_status:
     name: affected_status
     definition_uri: https://w3id.org/carrollaboratory/kf-access-model/affected_status
@@ -28929,14 +28921,6 @@ slots:
     domain_of:
     - KFSubjectAssertion
     range: Concept
-  spatial_descriptor:
-    name: spatial_descriptor
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/spatial_descriptor
-    description: Additional spatial/location qualifiers for this record.
-    title: Spatial Descriptor
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:spatial_descriptor
-    range: string
   diagnosis_category:
     name: diagnosis_category
     definition_uri: https://w3id.org/carrollaboratory/kf-access-model/diagnosis_category
@@ -28970,31 +28954,6 @@ slots:
     domain_of:
     - KFSample
     range: boolean
-  cell_entity:
-    name: cell_entity
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/cell_entity
-    description: The type of cell entity present in the sample.
-    title: Cell Entity
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:cell_entity
-    range: string
-  external_aliquot_id:
-    name: external_aliquot_id
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/external_aliquot_id
-    description: The submitter-provided identifier for this Biospecimen/aliquot.
-    title: External Aliquot ID
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:external_aliquot_id
-    range: string
-  external_sample_id:
-    name: external_sample_id
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/external_sample_id
-    description: The submitter-provided identifier for the Sample this Biospecimen
-      belongs to.
-    title: External Sample ID
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:external_sample_id
-    range: string
   tissue_type:
     name: tissue_type
     definition_uri: https://w3id.org/carrollaboratory/kf-access-model/tissue_type
@@ -29018,38 +28977,6 @@ slots:
     domain_of:
     - KFSample
     range: uriorcurie
-  ncit_id_tissue_type:
-    name: ncit_id_tissue_type
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/ncit_id_tissue_type
-    description: The NCIT ontology term for the tissue type.
-    title: NCIT ID Tissue Type
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:ncit_id_tissue_type
-    range: uriorcurie
-  ncit_id_anatomical_site:
-    name: ncit_id_anatomical_site
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/ncit_id_anatomical_site
-    description: The NCIT ontology term for the anatomical site.
-    title: NCIT ID Anatomical Site
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:ncit_id_anatomical_site
-    range: uriorcurie
-  uberon_id_anatomical_site:
-    name: uberon_id_anatomical_site
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/uberon_id_anatomical_site
-    description: The UBERON ontology term for the anatomical site.
-    title: UBERON ID Anatomical Site
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:uberon_id_anatomical_site
-    range: uriorcurie
-  shipment_origin:
-    name: shipment_origin
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/shipment_origin
-    description: The origin location of the specimen shipment.
-    title: Shipment Origin
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:shipment_origin
-    range: string
   analyte_type:
     name: analyte_type
     definition_uri: https://w3id.org/carrollaboratory/kf-access-model/analyte_type
@@ -29061,49 +28988,6 @@ slots:
     domain_of:
     - KFSample
     range: uriorcurie
-  specimen_status:
-    name: specimen_status
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/specimen_status
-    description: Whether the specimen is available for further analysis.
-    title: Specimen Status
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:specimen_status
-    range: Concept
-    any_of:
-    - range: Concept
-    - range: EnumAvailabilityStatus
-  dbgap_consent_code:
-    name: dbgap_consent_code
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/dbgap_consent_code
-    description: The dbGaP-style consent short name/code for this specimen.
-    title: dbGaP Consent Code
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:dbgap_consent_code
-    range: string
-  controlled_access:
-    name: controlled_access
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/controlled_access
-    description: Whether access to this file is controlled.
-    title: Controlled Access
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:controlled_access
-    range: boolean
-  is_harmonized:
-    name: is_harmonized
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/is_harmonized
-    description: Whether this file was produced by a harmonization workflow.
-    title: Is Harmonized
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:is_harmonized
-    range: boolean
-  file_version_descriptor:
-    name: file_version_descriptor
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/file_version_descriptor
-    description: What version of the file this is (e.g. latest, etc.)
-    title: File Version Descriptor
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:file_version_descriptor
-    range: string
   study_id:
     name: study_id
     definition_uri: https://includedcc.org/common-access-model/study_id
@@ -32929,7 +32813,7 @@ classes:
     class_uri: cam:Dataset
 metamodel_version: 1.11.0
 source_file: kf_access_model.yaml
-source_file_date: '2026-12-10T16:03:24'
-source_file_size: 7104
-generation_date: '2026-12-10T16:03:33'
+source_file_date: '2026-12-10T16:21:35'
+source_file_size: 5019
+generation_date: '2026-12-10T16:21:44'
 

@@ -581,10 +581,6 @@
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://carrollaboratory.github.io/kf-access-model/elements/cell_entity/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
          <loc>https://carrollaboratory.github.io/kf-access-model/elements/citation_statement/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
@@ -629,10 +625,6 @@
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://carrollaboratory.github.io/kf-access-model/elements/controlled_access/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
          <loc>https://carrollaboratory.github.io/kf-access-model/elements/data_category/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
@@ -662,10 +654,6 @@
     </url>
     <url>
          <loc>https://carrollaboratory.github.io/kf-access-model/elements/dataset_id/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
-         <loc>https://carrollaboratory.github.io/kf-access-model/elements/dbgap_consent_code/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
@@ -745,15 +733,7 @@
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://carrollaboratory.github.io/kf-access-model/elements/external_aliquot_id/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
          <loc>https://carrollaboratory.github.io/kf-access-model/elements/external_id/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
-         <loc>https://carrollaboratory.github.io/kf-access-model/elements/external_sample_id/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
@@ -802,10 +782,6 @@
     </url>
     <url>
          <loc>https://carrollaboratory.github.io/kf-access-model/elements/file_id/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
-         <loc>https://carrollaboratory.github.io/kf-access-model/elements/file_version_descriptor/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
@@ -861,15 +837,7 @@
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://carrollaboratory.github.io/kf-access-model/elements/is_harmonized/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
          <loc>https://carrollaboratory.github.io/kf-access-model/elements/is_paired_end/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
-         <loc>https://carrollaboratory.github.io/kf-access-model/elements/is_proband/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
@@ -922,14 +890,6 @@
     </url>
     <url>
          <loc>https://carrollaboratory.github.io/kf-access-model/elements/name/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
-         <loc>https://carrollaboratory.github.io/kf-access-model/elements/ncit_id_anatomical_site/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
-         <loc>https://carrollaboratory.github.io/kf-access-model/elements/ncit_id_tissue_type/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
@@ -1041,10 +1001,6 @@
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://carrollaboratory.github.io/kf-access-model/elements/shipment_origin/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
          <loc>https://carrollaboratory.github.io/kf-access-model/elements/site/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
@@ -1053,15 +1009,7 @@
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://carrollaboratory.github.io/kf-access-model/elements/spatial_descriptor/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
          <loc>https://carrollaboratory.github.io/kf-access-model/elements/spatial_qualifier/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
-         <loc>https://carrollaboratory.github.io/kf-access-model/elements/specimen_status/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
@@ -1130,10 +1078,6 @@
     </url>
     <url>
          <loc>https://carrollaboratory.github.io/kf-access-model/elements/tumor_location/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
-         <loc>https://carrollaboratory.github.io/kf-access-model/elements/uberon_id_anatomical_site/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
