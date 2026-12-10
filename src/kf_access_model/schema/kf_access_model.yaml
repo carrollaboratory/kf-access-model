@@ -36,6 +36,7 @@ prefixes:
   xsd: http://www.w3.org/2001/XMLSchema#
   shex: http://www.w3.org/ns/shex#
   CAMO: https://github.com/include-dcc/camo/releases/latest/download/camo.owl#
+  valuesets: https://w3id.org/valuesets/
 
 default_prefix: kidsfirst
 default_range: string
