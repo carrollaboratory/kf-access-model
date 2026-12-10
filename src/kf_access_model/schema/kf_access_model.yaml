@@ -125,10 +125,6 @@ slots:
     title: Status
     description: The status of the study.
     range: string
-  is_proband:
-    title: Is Proband
-    description: Whether this Participant is the proband of their Family.
-    range: boolean
   affected_status:
     title: Affected Status
     description: >-
@@ -138,10 +134,6 @@ slots:
     title: Tumor Location
     description: The tumor location in UBERON as reported by the source study.
     range: Concept
-  spatial_descriptor:
-    title: Spatial Descriptor
-    description: Additional spatial/location qualifiers for this record.
-    range: string
   diagnosis_category:
     title: Diagnosis Category
     description: The broad category of this diagnosis.
@@ -155,21 +147,6 @@ slots:
     title: Has Matched Normal Sample
     description: Whether this sample has a matched normal sample.
     range: boolean
-  cell_entity:
-    title: Cell Entity
-    description: The type of cell entity present in the sample.
-    range: string
-  external_aliquot_id:
-    title: External Aliquot ID
-    description: >-
-      The submitter-provided identifier for this Biospecimen/aliquot.
-    range: string
-  external_sample_id:
-    title: External Sample ID
-    description: >-
-      The submitter-provided identifier for the Sample this Biospecimen
-      belongs to.
-    range: string
   tissue_type:
     title: Tissue Type
     description: The type of tissue represented in the specimen.
@@ -188,47 +165,7 @@ slots:
       The tumor descriptor (eg, Primary, Metastatic) as reported by the
       source study.
     range: uriorcurie
-  ncit_id_tissue_type:
-    title: NCIT ID Tissue Type
-    description: The NCIT ontology term for the tissue type.
-    range: uriorcurie
-  ncit_id_anatomical_site:
-    title: NCIT ID Anatomical Site
-    description: The NCIT ontology term for the anatomical site.
-    range: uriorcurie
-  uberon_id_anatomical_site:
-    title: UBERON ID Anatomical Site
-    description: The UBERON ontology term for the anatomical site.
-    range: uriorcurie
-  shipment_origin:
-    title: Shipment Origin
-    description: The origin location of the specimen shipment.
-    range: string
   analyte_type:
     title: Analyte Type
     description: The type of analyte extracted from the specimen.
     range: uriorcurie
-  specimen_status:
-    title: Specimen Status
-    description: Whether the specimen is available for further analysis.
-    range: Concept
-    any_of:
-      - range: Concept
-      - range: EnumAvailabilityStatus
-  dbgap_consent_code:
-    title: dbGaP Consent Code
-    description: >-
-      The dbGaP-style consent short name/code for this specimen.
-    range: string
-  controlled_access:
-    title: Controlled Access
-    description: Whether access to this file is controlled.
-    range: boolean
-  is_harmonized:
-    title: Is Harmonized
-    description: Whether this file was produced by a harmonization workflow.
-    range: boolean
-  file_version_descriptor:
-    title: File Version Descriptor
-    description: What version of the file this is (e.g. latest, etc.)
-    range: string
