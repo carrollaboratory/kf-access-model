@@ -8,8 +8,10 @@ extend-exclude = [
 [default.extend-words]
 NAMD = "NAMD"
 BA = "BA"
+#pn = "pn"
 
 # Real typos that are encountered from other sources
 # (currently one from OBI, specify) and an unrecognized acronym, NAMD
 [default.extend-identifiers]
 specificy = "specificy"
+pnGlobalID = "pnGlobalID"
