@@ -41,7 +41,7 @@ default_range: string
 
 
 imports:
-  - upstream-models/common_access_model-0.2.2
+  - upstream-models/common_access_model-0.3.0
   - enums/EnumSequencingCenter
 
 classes:
@@ -85,6 +85,7 @@ classes:
       # composition (sample_type)
       - tissue_type  # tumor vs normal
       - analyte_type
+      - tumor_descriptor
 
   KFBiospecimenCollection:
     title: KF Biospecimen Collection
@@ -92,9 +93,7 @@ classes:
     is_a: BiospecimenCollection
     slots:
       - sequencing_center_id
-      - tumor_descriptor
       - shipment_origin
-      - shipment_date
 
 slots:
   domain:
@@ -157,21 +156,21 @@ slots:
   tissue_type:
     title: Tissue Type
     description: The type of tissue represented in the specimen.
-    range: Concept
-  composition:
-    title: Composition
-    description: The material composition of the specimen.
-    range: EnumSpecimenComposition
-  anatomical_site:
-    title: Anatomical Site
-    description: The anatomical site of collection.
-    range: Concept
+    range: uriorcurie
+  # composition:
+  #   title: Composition
+  #   description: The material composition of the specimen.
+  #   range: EnumSpecimenComposition
+  # anatomical_site:
+  #   title: Anatomical Site
+  #   description: The anatomical site of collection.
+  #   range: uriorcurie
   tumor_descriptor:
     title: Tumor Descriptor
     description: >-
       The tumor descriptor (eg, Primary, Metastatic) as reported by the
       source study.
-    range: Concept
+    range: uriorcurie
   ncit_id_tissue_type:
     title: NCIT ID Tissue Type
     description: The NCIT ontology term for the tissue type.
@@ -188,14 +187,10 @@ slots:
     title: Shipment Origin
     description: The origin location of the specimen shipment.
     range: string
-  shipment_date:
-    title: Shipment Date
-    description: The date the specimen was shipped.
-    range: date
   analyte_type:
     title: Analyte Type
     description: The type of analyte extracted from the specimen.
-    # range: EnumAnalyteType
+    range: uriorcurie
   specimen_status:
     title: Specimen Status
     description: Whether the specimen is available for further analysis.
