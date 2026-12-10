@@ -83,6 +83,9 @@ prefixes:
   CAMO:
     prefix_prefix: CAMO
     prefix_reference: https://github.com/include-dcc/camo/releases/latest/download/camo.owl#
+  valuesets:
+    prefix_prefix: valuesets
+    prefix_reference: https://w3id.org/valuesets/
 default_prefix: kidsfirst
 default_range: string
 types:
@@ -32926,7 +32929,7 @@ classes:
     class_uri: cam:Dataset
 metamodel_version: 1.11.0
 source_file: kf_access_model.yaml
-source_file_date: '2026-12-10T15:55:43'
-source_file_size: 7063
-generation_date: '2026-12-10T15:55:53'
+source_file_date: '2026-12-10T16:03:24'
+source_file_size: 7104
+generation_date: '2026-12-10T16:03:33'
 
