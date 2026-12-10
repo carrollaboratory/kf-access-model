@@ -29972,7 +29972,7 @@ classes:
       person_id:
         name: person_id
         identifier: true
-        range: onGlobalID
+        range: pnGlobalID
         required: true
       subject_id:
         name: subject_id
