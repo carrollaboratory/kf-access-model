@@ -35,6 +35,7 @@ prefixes:
   NCBITaxon: http://purl.obolibrary.org/obo/NCBITaxon_
   xsd: http://www.w3.org/2001/XMLSchema#
   shex: http://www.w3.org/ns/shex#
+  CAMO: https://github.com/include-dcc/camo/releases/latest/download/camo.owl#
 
 default_prefix: kidsfirst
 default_range: string
@@ -87,15 +88,34 @@ classes:
       - analyte_type
       - tumor_descriptor
 
-  KFBiospecimenCollection:
-    title: KF Biospecimen Collection
-    description: Information specific to KF biospecimen collections.
-    is_a: BiospecimenCollection
+
+  KFSequencingAssay:
+    title: KF Sequencing Assay
+    description: Information specific to KF sequencing assays.
+    is_a: SequencingAssay
+    mixin: true
     slots:
       - sequencing_center_id
-      - shipment_origin
+
+  KFGenomicsAssay:
+    title: KF Genomics Assay
+    description: Information specific to KF WGS/WXS assays.
+    is_a: GenomicsAssay
+    mixins:
+      - KFSequencingAssay
+
+  KFTranscriptomicsAssay:
+    title: KF Transcriptomics Assay
+    description: Information specific to KF RNA sequencing assays.
+    is_a: TranscriptomicsAssay
+    mixins:
+      - KFSequencingAssay
 
 slots:
+  sequencing_center_id:
+    title: Sequencing Center
+    description: The sequencing center that performed this assay.
+    range: EnumSequencingCenter
   domain:
     title: Domain
     description: The domain of the study.
@@ -143,10 +163,6 @@ slots:
     description: >-
       The submitter-provided identifier for this Biospecimen/aliquot.
     range: string
-  sequencing_center_id:
-    title: Sequencing Center ID
-    description: The sequencing center associated with this record.
-    range: EnumSequencingCenter
   external_sample_id:
     title: External Sample ID
     description: >-
