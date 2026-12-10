@@ -298,6 +298,11 @@
       SequencingAssay &lt;|-- GenomicsAssay
         click SequencingAssay href "../SequencingAssay/"
 
+
+      GenomicsAssay &lt;|-- KFGenomicsAssay
+        click KFGenomicsAssay href "../KFGenomicsAssay/"
+
+
       GenomicsAssay : access_policy_id
 
 
@@ -484,7 +489,10 @@
 <ul>
 <li><a href="../Assay/">Assay</a> [ <a href="../Record/">Record</a>]<ul>
 <li><a href="../SequencingAssay/">SequencingAssay</a><ul>
-<li><strong>GenomicsAssay</strong></li>
+<li><strong>GenomicsAssay</strong><ul>
+<li><a href="../KFGenomicsAssay/">KFGenomicsAssay</a> [ <a href="../KFSequencingAssay/">KFSequencingAssay</a>]</li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>

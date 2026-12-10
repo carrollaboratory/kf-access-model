@@ -337,7 +337,7 @@
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://carrollaboratory.github.io/kf-access-model/elements/KFBiospecimenCollection/</loc>
+         <loc>https://carrollaboratory.github.io/kf-access-model/elements/KFGenomicsAssay/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
@@ -349,11 +349,19 @@
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
+         <loc>https://carrollaboratory.github.io/kf-access-model/elements/KFSequencingAssay/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
          <loc>https://carrollaboratory.github.io/kf-access-model/elements/KFStudy/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://carrollaboratory.github.io/kf-access-model/elements/KFSubjectAssertion/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://carrollaboratory.github.io/kf-access-model/elements/KFTranscriptomicsAssay/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>

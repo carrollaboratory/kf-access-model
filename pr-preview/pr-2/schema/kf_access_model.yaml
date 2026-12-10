@@ -80,6 +80,9 @@ prefixes:
   shex:
     prefix_prefix: shex
     prefix_reference: http://www.w3.org/ns/shex#
+  CAMO:
+    prefix_prefix: CAMO
+    prefix_reference: https://github.com/include-dcc/camo/releases/latest/download/camo.owl#
 default_prefix: kidsfirst
 default_range: string
 types:
@@ -28860,6 +28863,17 @@ enums:
         text: SC_8JXH42X1
         title: Fred Hutchinson Cancer Research Center
 slots:
+  sequencing_center_id:
+    name: sequencing_center_id
+    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/sequencing_center_id
+    description: The sequencing center that performed this assay.
+    title: Sequencing Center
+    from_schema: https://w3id.org/carrollaboratory/kf-access-model
+    slot_uri: kidsfirst:sequencing_center_id
+    owner: KFSequencingAssay
+    domain_of:
+    - KFSequencingAssay
+    range: EnumSequencingCenter
   domain:
     name: domain
     definition_uri: https://w3id.org/carrollaboratory/kf-access-model/domain
@@ -28969,17 +28983,6 @@ slots:
     from_schema: https://w3id.org/carrollaboratory/kf-access-model
     slot_uri: kidsfirst:external_aliquot_id
     range: string
-  sequencing_center_id:
-    name: sequencing_center_id
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/sequencing_center_id
-    description: The sequencing center associated with this record.
-    title: Sequencing Center ID
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:sequencing_center_id
-    owner: KFBiospecimenCollection
-    domain_of:
-    - KFBiospecimenCollection
-    range: EnumSequencingCenter
   external_sample_id:
     name: external_sample_id
     definition_uri: https://w3id.org/carrollaboratory/kf-access-model/external_sample_id
@@ -29043,9 +29046,6 @@ slots:
     title: Shipment Origin
     from_schema: https://w3id.org/carrollaboratory/kf-access-model
     slot_uri: kidsfirst:shipment_origin
-    owner: KFBiospecimenCollection
-    domain_of:
-    - KFBiospecimenCollection
     range: string
   analyte_type:
     name: analyte_type
@@ -31922,27 +31922,129 @@ classes:
     - analyte_type
     - tumor_descriptor
     class_uri: kidsfirst:KFSample
-  KFBiospecimenCollection:
-    name: KFBiospecimenCollection
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/KFBiospecimenCollection
-    description: Information specific to KF biospecimen collections.
-    title: KF Biospecimen Collection
+  KFSequencingAssay:
+    name: KFSequencingAssay
+    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/KFSequencingAssay
+    description: Information specific to KF sequencing assays.
+    title: KF Sequencing Assay
     from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    is_a: BiospecimenCollection
+    is_a: SequencingAssay
+    mixin: true
     slots:
-    - BiospecimenCollection_biospecimen_collection_id
-    - age_at_collection
-    - method
-    - site
-    - spatial_qualifier
-    - laterality
-    - encounter_id
+    - Assay_assay_id
+    - Assay_subject_id
+    - Assay_sample_id
+    - Assay_file_id
+    - Assay_assay_type
+    - assay_source
+    - activity_definition_id
     - external_id
     - Record_access_policy_id
     - Record_study_id
+    - library_name
+    - experiment_strategy
+    - is_paired_end
+    - platform
+    - instrument_model
+    - total_reads
+    - is_adapter_trimmed
+    - adapter_sequencing
+    - quality_scale
+    - reference_genome
+    - workflow_type
+    - workflow_tool
+    - workflow_version
+    - workflow_endpoint
+    - flow_cell
+    - lane_number
+    - sequencing_mode
     - sequencing_center_id
-    - shipment_origin
-    class_uri: kidsfirst:KFBiospecimenCollection
+    class_uri: kidsfirst:KFSequencingAssay
+  KFGenomicsAssay:
+    name: KFGenomicsAssay
+    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/KFGenomicsAssay
+    description: Information specific to KF WGS/WXS assays.
+    title: KF Genomics Assay
+    from_schema: https://w3id.org/carrollaboratory/kf-access-model
+    is_a: GenomicsAssay
+    mixins:
+    - KFSequencingAssay
+    slots:
+    - Assay_assay_id
+    - Assay_subject_id
+    - Assay_sample_id
+    - Assay_file_id
+    - Assay_assay_type
+    - assay_source
+    - activity_definition_id
+    - external_id
+    - Record_access_policy_id
+    - Record_study_id
+    - library_name
+    - experiment_strategy
+    - is_paired_end
+    - platform
+    - instrument_model
+    - total_reads
+    - is_adapter_trimmed
+    - adapter_sequencing
+    - quality_scale
+    - reference_genome
+    - workflow_type
+    - workflow_tool
+    - workflow_version
+    - workflow_endpoint
+    - flow_cell
+    - lane_number
+    - sequencing_mode
+    - max_insert_size
+    - mean_insert_size
+    - mean_depth
+    - mean_read_length
+    - target_capture_kit
+    - sequencing_center_id
+    class_uri: kidsfirst:KFGenomicsAssay
+  KFTranscriptomicsAssay:
+    name: KFTranscriptomicsAssay
+    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/KFTranscriptomicsAssay
+    description: Information specific to KF RNA sequencing assays.
+    title: KF Transcriptomics Assay
+    from_schema: https://w3id.org/carrollaboratory/kf-access-model
+    is_a: TranscriptomicsAssay
+    mixins:
+    - KFSequencingAssay
+    slots:
+    - Assay_assay_id
+    - Assay_subject_id
+    - Assay_sample_id
+    - Assay_file_id
+    - Assay_assay_type
+    - assay_source
+    - activity_definition_id
+    - external_id
+    - Record_access_policy_id
+    - Record_study_id
+    - library_name
+    - experiment_strategy
+    - is_paired_end
+    - platform
+    - instrument_model
+    - total_reads
+    - is_adapter_trimmed
+    - adapter_sequencing
+    - quality_scale
+    - reference_genome
+    - workflow_type
+    - workflow_tool
+    - workflow_version
+    - workflow_endpoint
+    - flow_cell
+    - lane_number
+    - sequencing_mode
+    - library_strand
+    - library_selection
+    - sequencing_center_id
+    class_uri: kidsfirst:KFTranscriptomicsAssay
   Any:
     name: Any
     definition_uri: https://includedcc.org/common-access-model/Any
@@ -32824,7 +32926,7 @@ classes:
     class_uri: cam:Dataset
 metamodel_version: 1.11.0
 source_file: kf_access_model.yaml
-source_file_date: '2026-12-10T15:29:58'
-source_file_size: 6650
-generation_date: '2026-12-10T15:30:07'
+source_file_date: '2026-12-10T15:55:43'
+source_file_size: 7063
+generation_date: '2026-12-10T15:55:53'
 

@@ -21,7 +21,7 @@
     
     
       
-        <title>Slot: Sequencing Center ID (sequencing_center_id) - kf-access-model</title>
+        <title>Slot: Sequencing Center (sequencing_center_id) - kf-access-model</title>
       
     
     
@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#slot-sequencing-center-id-sequencing_center_id" class="md-skip">
+        <a href="#slot-sequencing-center-sequencing_center_id" class="md-skip">
           Skip to content
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Slot: Sequencing Center ID (sequencing_center_id)
+              Slot: Sequencing Center (sequencing_center_id)
             
           </span>
         </div>
@@ -512,8 +512,8 @@
   
 
 
-<h1 id="slot-sequencing-center-id-sequencing_center_id">Slot: Sequencing Center ID (sequencing_center_id)</h1>
-<p><em>The sequencing center associated with this record.</em></p>
+<h1 id="slot-sequencing-center-sequencing_center_id">Slot: Sequencing Center (sequencing_center_id)</h1>
+<p><em>The sequencing center that performed this assay.</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/carrollaboratory/kf-access-model/sequencing_center_id">kidsfirst:sequencing_center_id</a></p>
 <!-- no inheritance hierarchy -->
@@ -528,8 +528,18 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="../KFBiospecimenCollection/">KFBiospecimenCollection</a></td>
-<td>Information specific to KF biospecimen collections</td>
+<td><a href="../KFSequencingAssay/">KFSequencingAssay</a></td>
+<td>Information specific to KF sequencing assays</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../KFGenomicsAssay/">KFGenomicsAssay</a></td>
+<td>Information specific to KF WGS/WXS assays</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../KFTranscriptomicsAssay/">KFTranscriptomicsAssay</a></td>
+<td>Information specific to KF RNA sequencing assays</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -550,7 +560,7 @@
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../KFBiospecimenCollection/">KFBiospecimenCollection</a></td>
+<td><a href="../KFSequencingAssay/">KFSequencingAssay</a></td>
 </tr>
 </tbody>
 </table>
@@ -596,12 +606,12 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sequencing_center_id</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The sequencing center associated with this record.</span>
-<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sequencing Center ID</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The sequencing center that performed this assay.</span>
+<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sequencing Center</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/carrollaboratory/kf-access-model</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">domain_of</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">KFBiospecimenCollection</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">KFSequencingAssay</span>
 <span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EnumSequencingCenter</span>
 </code></pre></div>
 </details>
