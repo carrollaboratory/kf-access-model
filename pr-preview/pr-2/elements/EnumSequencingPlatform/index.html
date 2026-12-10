@@ -392,6 +392,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#enumeration-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enumeration Source
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#permissible-values" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -474,9 +485,12 @@
 
 
 <h1 id="enum-sequencing-platform-enumsequencingplatform">Enum: Sequencing Platform (EnumSequencingPlatform)</h1>
-<p><em>Sequencing platforms, from kf_lib_data_ingest.common.constants.SEQUENCING.PLATFORM.</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/carrollaboratory/kf-access-model/EnumSequencingPlatform">kidsfirst:EnumSequencingPlatform</a></p>
+<h2 id="enumeration-source">Enumeration Source</h2>
+<p><strong>Reachable From:</strong>
+- <strong>Source:</strong> NONE
+- <strong>Nodes:</strong> NCIT:C146815, NCIT:C146811, NCIT:C146817, NCIT:C146809, NCIT:C146818, NCIT:C146819, NCIT:C125894</p>
 <h2 id="permissible-values">Permissible Values</h2>
 <table>
 <thead>
@@ -489,46 +503,46 @@
 </thead>
 <tbody>
 <tr>
-<td>complete_genomics</td>
-<td>None</td>
-<td></td>
-<td>Title: Complete Genomics<br></td>
+<td>NCIT:C146815</td>
+<td>NCIT:C146815</td>
+<td>Complete Genomics Sequencing</td>
+<td>Title: Complete Genomics Sequencing<br></td>
 </tr>
 <tr>
-<td>illumina</td>
-<td>None</td>
-<td></td>
-<td>Title: Illumina<br></td>
+<td>NCIT:C146811</td>
+<td>NCIT:C146811</td>
+<td>ABI SOLiD Sequencing</td>
+<td>Title: ABI SOLiD Sequencing<br></td>
 </tr>
 <tr>
-<td>ion_torrent</td>
-<td>None</td>
-<td></td>
-<td>Title: Ion Torrent<br></td>
+<td>NCIT:C146817</td>
+<td>NCIT:C146817</td>
+<td>Illumina Sequencing</td>
+<td>Title: Illumina Sequencing<br></td>
 </tr>
 <tr>
-<td>ls454</td>
-<td>None</td>
-<td></td>
-<td>Title: LS454<br></td>
+<td>NCIT:C146809</td>
+<td>NCIT:C146809</td>
+<td>454 Sequencing</td>
+<td>Title: 454 Sequencing<br></td>
 </tr>
 <tr>
-<td>pacbio</td>
-<td>None</td>
-<td></td>
-<td>Title: PacBio<br></td>
+<td>NCIT:C146818</td>
+<td>NCIT:C146818</td>
+<td>Nanopore Sequencing</td>
+<td>Title: Nanopore Sequencing<br></td>
 </tr>
 <tr>
-<td>solid</td>
-<td>None</td>
-<td></td>
-<td>Title: SOLiD<br></td>
+<td>NCIT:C146819</td>
+<td>NCIT:C146819</td>
+<td>SMRT Sequencing</td>
+<td>Title: SMRT Sequencing<br></td>
 </tr>
 <tr>
-<td>ont</td>
-<td>None</td>
-<td></td>
-<td>Title: ONT<br></td>
+<td>NCIT:C125894</td>
+<td>NCIT:C125894</td>
+<td>Ion Semiconductor Sequencing</td>
+<td>Title: Ion Semiconductor Sequencing<br></td>
 </tr>
 </tbody>
 </table>
@@ -555,32 +569,57 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EnumSequencingPlatform</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sequencing platforms, from kf_lib_data_ingest.common.constants.SEQUENCING.PLATFORM.</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sequencing Platform</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/carrollaboratory/kf-access-model</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">permissible_values</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">complete_genomics</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">complete_genomics</span>
-<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Complete Genomics</span>
-<span class="w">  </span><span class="nt">illumina</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">illumina</span>
-<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Illumina</span>
-<span class="w">  </span><span class="nt">ion_torrent</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ion_torrent</span>
-<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Ion Torrent</span>
-<span class="w">  </span><span class="nt">ls454</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ls454</span>
-<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LS454</span>
-<span class="w">  </span><span class="nt">pacbio</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pacbio</span>
-<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PacBio</span>
-<span class="w">  </span><span class="nt">solid</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">solid</span>
-<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SOLiD</span>
-<span class="w">  </span><span class="nt">ont</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ont</span>
-<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ONT</span>
+<span class="w">  </span><span class="nt">NCIT:C146815</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C146815</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Complete Genomics Sequencing</span>
+<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C146815</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Complete Genomics Sequencing</span>
+<span class="w">  </span><span class="nt">NCIT:C146811</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C146811</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ABI SOLiD Sequencing</span>
+<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C146811</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ABI SOLiD Sequencing</span>
+<span class="w">  </span><span class="nt">NCIT:C146817</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C146817</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Illumina Sequencing</span>
+<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C146817</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Illumina Sequencing</span>
+<span class="w">  </span><span class="nt">NCIT:C146809</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C146809</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">454 Sequencing</span>
+<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C146809</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">454 Sequencing</span>
+<span class="w">  </span><span class="nt">NCIT:C146818</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C146818</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Nanopore Sequencing</span>
+<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C146818</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Nanopore Sequencing</span>
+<span class="w">  </span><span class="nt">NCIT:C146819</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C146819</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SMRT Sequencing</span>
+<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C146819</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SMRT Sequencing</span>
+<span class="w">  </span><span class="nt">NCIT:C125894</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C125894</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Ion Semiconductor Sequencing</span>
+<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C125894</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Ion Semiconductor Sequencing</span>
+<span class="nt">reachable_from</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">source_ontology</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bioregistry:ncit</span>
+<span class="w">  </span><span class="nt">source_nodes</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C146815</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C146811</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C146817</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C146809</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C146818</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C146819</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C125894</span>
+<span class="w">  </span><span class="nt">is_direct</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">include_self</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 </details>
 </div>

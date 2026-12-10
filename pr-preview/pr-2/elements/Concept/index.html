@@ -404,7 +404,7 @@
 </tr>
 <tr>
 <td><a href="../KFSubjectAssertion/">KFSubjectAssertion</a></td>
-<td><a href="../vital_status/">vital_status</a></td>
+<td><a href="../tumor_location/">tumor_location</a></td>
 <td>range</td>
 <td><a href="./">Concept</a></td>
 </tr>
@@ -433,39 +433,51 @@
 <td><a href="./">Concept</a></td>
 </tr>
 <tr>
-<td><a href="../KFAliquot/">KFAliquot</a></td>
-<td><a href="../specimen_status/">specimen_status</a></td>
-<td>range</td>
-<td><a href="./">Concept</a></td>
-</tr>
-<tr>
-<td><a href="../KFAliquot/">KFAliquot</a></td>
-<td><a href="../specimen_status/">specimen_status</a></td>
-<td>any_of[range]</td>
-<td><a href="./">Concept</a></td>
-</tr>
-<tr>
-<td><a href="../KFAliquot/">KFAliquot</a></td>
+<td><a href="../KFSample/">KFSample</a></td>
 <td><a href="../quantity_unit/">quantity_unit</a></td>
 <td>range</td>
 <td><a href="./">Concept</a></td>
 </tr>
 <tr>
-<td><a href="../KFAliquot/">KFAliquot</a></td>
-<td><a href="../concentration_unit/">concentration_unit</a></td>
+<td><a href="../KFBiospecimenCollection/">KFBiospecimenCollection</a></td>
+<td><a href="../site/">site</a></td>
 <td>range</td>
 <td><a href="./">Concept</a></td>
 </tr>
 <tr>
-<td><a href="../KFFile/">KFFile</a></td>
-<td><a href="../data_category/">data_category</a></td>
-<td>range</td>
-<td><a href="./">Concept</a></td>
-</tr>
-<tr>
-<td><a href="../KFFile/">KFFile</a></td>
-<td><a href="../data_category/">data_category</a></td>
+<td><a href="../KFBiospecimenCollection/">KFBiospecimenCollection</a></td>
+<td><a href="../site/">site</a></td>
 <td>any_of[range]</td>
+<td><a href="./">Concept</a></td>
+</tr>
+<tr>
+<td><a href="../KFBiospecimenCollection/">KFBiospecimenCollection</a></td>
+<td><a href="../spatial_qualifier/">spatial_qualifier</a></td>
+<td>range</td>
+<td><a href="./">Concept</a></td>
+</tr>
+<tr>
+<td><a href="../KFBiospecimenCollection/">KFBiospecimenCollection</a></td>
+<td><a href="../spatial_qualifier/">spatial_qualifier</a></td>
+<td>any_of[range]</td>
+<td><a href="./">Concept</a></td>
+</tr>
+<tr>
+<td><a href="../KFBiospecimenCollection/">KFBiospecimenCollection</a></td>
+<td><a href="../laterality/">laterality</a></td>
+<td>range</td>
+<td><a href="./">Concept</a></td>
+</tr>
+<tr>
+<td><a href="../KFBiospecimenCollection/">KFBiospecimenCollection</a></td>
+<td><a href="../laterality/">laterality</a></td>
+<td>any_of[range]</td>
+<td><a href="./">Concept</a></td>
+</tr>
+<tr>
+<td><a href="../AccessPolicy/">AccessPolicy</a></td>
+<td><a href="../disease_limitation_concept/">disease_limitation_concept</a></td>
+<td>range</td>
 <td><a href="./">Concept</a></td>
 </tr>
 <tr>
@@ -573,6 +585,24 @@
 <tr>
 <td><a href="../SubjectAssertion/">SubjectAssertion</a></td>
 <td><a href="../value_unit/">value_unit</a></td>
+<td>range</td>
+<td><a href="./">Concept</a></td>
+</tr>
+<tr>
+<td><a href="../Synonym/">Synonym</a></td>
+<td><a href="../concept_curie/">concept_curie</a></td>
+<td>range</td>
+<td><a href="./">Concept</a></td>
+</tr>
+<tr>
+<td><a href="../DeprecatedConcept/">DeprecatedConcept</a></td>
+<td><a href="../concept_curie/">concept_curie</a></td>
+<td>range</td>
+<td><a href="./">Concept</a></td>
+</tr>
+<tr>
+<td><a href="../ConceptRelationship/">ConceptRelationship</a></td>
+<td><a href="../concept_curie/">concept_curie</a></td>
 <td>range</td>
 <td><a href="./">Concept</a></td>
 </tr>

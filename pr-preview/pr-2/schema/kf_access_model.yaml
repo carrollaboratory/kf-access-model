@@ -2,18 +2,16 @@ name: kf-access-model
 description: 'Internal Access model for the Kids First Data Resource Center.
 
 
-  This schema creates a base access model for the Kids First program, attempting to
-  combine both the common-access-model and the KF Dataservice.'
+  This schema creates a base access model for the Kids First program,
+
+  attempting to combine both the common-access-model and the KF Dataservice.'
 title: kf-access-model
 see_also:
 - https://carrollaboratory.github.io/kf-access-model
 id: https://w3id.org/carrollaboratory/kf-access-model
 imports:
-- upstream-models/common_access_model-0.2.0
-- enums/EnumOutcomeDiseaseRelated
+- upstream-models/common_access_model-0.3.0
 - enums/EnumSequencingCenter
-- enums/EnumSpecimenComposition
-- enums/EnumConsentType
 license: MIT
 prefixes:
   kidsfirst:
@@ -60,10 +58,10 @@ prefixes:
     prefix_reference: https://loinc.org/
   KIN:
     prefix_prefix: KIN
-    prefix_reference: http://purl.org/ga4gh/kin.owl#
+    prefix_reference: http://purl.org/ga4gh/kin.owl#KIN_
   edam:
     prefix_prefix: edam
-    prefix_reference: http://edamontology.org
+    prefix_reference: http://edamontology.org/
   OBI:
     prefix_prefix: OBI
     prefix_reference: http://purl.obolibrary.org/obo/OBI_
@@ -89,6 +87,13 @@ types:
     name: ptGlobalID
     definition_uri: https://includedcc.org/common-access-model/PtGlobalID
     description: Dewrangle pt global ID. For FHIR Patient Resources.
+    from_schema: https://includedcc.org/common-access-model
+    base: str
+    uri: xsd:string
+  pnGlobalID:
+    name: pnGlobalID
+    definition_uri: https://includedcc.org/common-access-model/PnGlobalID
+    description: Dewrangle p n global ID. For FHIR Person Resources.
     from_schema: https://includedcc.org/common-access-model
     base: str
     uri: xsd:string
@@ -447,225 +452,6 @@ types:
     uri: xsd:string
     repr: str
 enums:
-  EnumCellEntity:
-    name: EnumCellEntity
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/EnumCellEntity
-    description: The type of cell entity present in the sample.
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    permissible_values:
-      single_cell:
-        text: single_cell
-        title: Single Cell
-  EnumReadGroupQualityScale:
-    name: EnumReadGroupQualityScale
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/EnumReadGroupQualityScale
-    description: Quality score scales, from kf_lib_data_ingest.common.constants.READ_GROUP.QUALITY_SCALE.
-    title: Read Group Quality Scale
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    permissible_values:
-      illumina13:
-        text: illumina13
-        title: Illumina13
-      illumina15:
-        text: illumina15
-        title: Illumina15
-      illumina18:
-        text: illumina18
-        title: Illumina18
-      sanger:
-        text: sanger
-        title: Sanger
-      solexa:
-        text: solexa
-        title: Solexa
-  EnumReferenceGenome:
-    name: EnumReferenceGenome
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/EnumReferenceGenome
-    description: Reference genome builds, from kf_lib_data_ingest.common.constants.SEQUENCING.REFERENCE_GENOME.
-    title: Reference Genome
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    permissible_values:
-      GRCh38:
-        text: GRCh38
-        title: GRCh38
-      GRCh37:
-        text: GRCh37
-        title: GRCh37
-      hs37d5:
-        text: hs37d5
-        title: hs37d5
-      hg19:
-        text: hg19
-        title: hg19
-  EnumSequencingPlatform:
-    name: EnumSequencingPlatform
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/EnumSequencingPlatform
-    description: Sequencing platforms, from kf_lib_data_ingest.common.constants.SEQUENCING.PLATFORM.
-    title: Sequencing Platform
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    permissible_values:
-      complete_genomics:
-        text: complete_genomics
-        title: Complete Genomics
-      illumina:
-        text: illumina
-        title: Illumina
-      ion_torrent:
-        text: ion_torrent
-        title: Ion Torrent
-      ls454:
-        text: ls454
-        title: LS454
-      pacbio:
-        text: pacbio
-        title: PacBio
-      solid:
-        text: solid
-        title: SOLiD
-      ont:
-        text: ont
-        title: ONT
-  EnumSequencingInstrument:
-    name: EnumSequencingInstrument
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/EnumSequencingInstrument
-    description: Sequencing instrument models, from kf_lib_data_ingest.common.constants.SEQUENCING.INSTRUMENT.
-    title: Sequencing Instrument
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    permissible_values:
-      hiseq_x_v2_5:
-        text: hiseq_x_v2_5
-        title: HiSeq X v2.5
-      hiseq_x_10:
-        text: hiseq_x_10
-        title: HiSeq X Ten
-  EnumLibraryStrand:
-    name: EnumLibraryStrand
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/EnumLibraryStrand
-    description: Sequencing library strandedness, from kf_lib_data_ingest.common.constants.SEQUENCING.STRAND.
-    title: Library Strand
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    permissible_values:
-      first:
-        text: first
-        title: First Stranded
-      second:
-        text: second
-        title: Second Stranded
-      stranded:
-        text: stranded
-        title: Stranded
-      unstranded:
-        text: unstranded
-        title: Unstranded
-  EnumSequencingStrategy:
-    name: EnumSequencingStrategy
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/EnumSequencingStrategy
-    description: Sequencing strategies, from kf_lib_data_ingest.common.constants.SEQUENCING.STRATEGY.
-    title: Sequencing Strategy
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    permissible_values:
-      linked_wgs:
-        text: linked_wgs
-        title: Linked-Read WGS (10x Chromium)
-      methyl:
-        text: methyl
-        title: Methylation
-      mrna:
-        text: mrna
-        title: miRNA-Seq
-      rna:
-        text: rna
-        title: RNA-Seq
-      wgs:
-        text: wgs
-        title: WGS
-      wxs:
-        text: wxs
-        title: WXS
-      targeted:
-        text: targeted
-        title: Targeted Sequencing
-      panel:
-        text: panel
-        title: Panel
-      scrna:
-        text: scrna
-        title: scRNA-Seq
-      snrna:
-        text: snrna
-        title: snRNA-Seq
-      ccs_wgs:
-        text: ccs_wgs
-        title: Circular Consensus Sequencing WGS
-      ccs_rna:
-        text: ccs_rna
-        title: Circular Consensus Sequencing RNA-Seq
-      clr_wgs:
-        text: clr_wgs
-        title: Continuous Long Reads WGS
-      clr_rna:
-        text: clr_rna
-        title: Continuous Long Reads RNA-Seq
-      ont_wgs:
-        text: ont_wgs
-        title: ONT WGS
-  EnumAnalyte:
-    name: EnumAnalyte
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/EnumAnalyte
-    description: Types of analyte extracted from a specimen, from kf_lib_data_ingest.common.constants.SEQUENCING.ANALYTE.
-    title: Analyte Type
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    permissible_values:
-      dna:
-        text: dna
-        title: DNA
-      rna:
-        text: rna
-        title: RNA
-      virtual:
-        text: virtual
-        title: Virtual
-  EnumLibrarySelection:
-    name: EnumLibrarySelection
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/EnumLibrarySelection
-    description: Sequencing library selection methods, from kf_lib_data_ingest.common.constants.SEQUENCING.LIBRARY.SELECTION.
-    title: Library Selection
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    permissible_values:
-      hybrid:
-        text: hybrid
-        title: Hybrid Selection
-      pcr:
-        text: pcr
-        title: PCR
-      affinity_enrichment:
-        text: affinity_enrichment
-        title: Affinity Enrichment
-      polyt_enrichment:
-        text: polyt_enrichment
-        title: Poly-T Enrichment
-      random:
-        text: random
-        title: Random
-      rna_depletion:
-        text: rna_depletion
-        title: rRNA Depletion
-      mrna_size_fractionation:
-        text: mrna_size_fractionation
-        title: miRNA Size Fractionation
-  EnumLibraryPrep:
-    name: EnumLibraryPrep
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/EnumLibraryPrep
-    description: Sequencing library preparation methods, from kf_lib_data_ingest.common.constants.SEQUENCING.LIBRARY.PREP.
-    title: Library Prep
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    permissible_values:
-      polya:
-        text: polya
-        title: polyA
-      totalrnaseq:
-        text: totalrnaseq
-        title: totalRNAseq
   EnumAssayType:
     name: EnumAssayType
     definition_uri: https://includedcc.org/common-access-model/EnumAssayType
@@ -12582,45 +12368,45 @@ enums:
     description: Individuals or organizations making assertions.
     from_schema: https://includedcc.org/common-access-model
     permissible_values:
-      CAMO:0000016:
-        text: CAMO:0000016
-        description: Assertion made by research staff.
-        title: Research Staff Asserted
-        aliases:
-        - investigator_assessment
       CAMO:0000017:
         text: CAMO:0000017
         description: Assertion documented by a healthcare system or provider.
+        meaning: CAMO:0000017
         title: Healthcare Asserted
-        aliases:
-        - medical_record
+      CAMO:0000019:
+        text: CAMO:0000019
+        description: Assertion made by a study participant.
+        meaning: CAMO:0000019
+        title: Participant Asserted
+      CAMO:0000016:
+        text: CAMO:0000016
+        description: Assertion made by research staff.
+        meaning: CAMO:0000016
+        title: Research Staff Asserted
+      CAMO:0000020:
+        text: CAMO:0000020
+        description: Assertion made by a study participant's representative or representatives.
+        meaning: CAMO:0000020
+        title: Representative Asserted
       CAMO:0000018:
         text: CAMO:0000018
         description: Assertion made by a study participant, their representative,
           or some combination.
+        meaning: CAMO:0000018
         title: Participant or Representative Asserted
-        aliases:
-        - participant_or_caregiver_report
-      CAMO:0000019:
-        text: CAMO:0000019
-        description: Assertion made by a study participant.
-        title: Participant Asserted
-      CAMO:0000020:
-        text: CAMO:0000020
-        description: Assertion made by a study participant's representative or representatives.
-        title: Representative Asserted
       CAMO:0000021:
         text: CAMO:0000021
         description: Assertion made by a study participant's caregiver or caregivers.
+        meaning: CAMO:0000021
         title: Caregiver Asserted
     reachable_from:
-      source_ontology: camo
+      source_ontology: https://github.com/include-dcc/camo/releases/download/v2026-12-03/camo.owl
       source_nodes:
       - CAMO:0000015
       relationship_types:
       - rdfs:subClassOf
       is_direct: false
-      include_self: true
+      include_self: false
   EnumAvailabilityStatus:
     name: EnumAvailabilityStatus
     definition_uri: https://includedcc.org/common-access-model/EnumAvailabilityStatus
@@ -14502,42 +14288,41 @@ enums:
     title: Data Source Type
     from_schema: https://includedcc.org/common-access-model
     permissible_values:
-      CAMO:0000014:
-        text: CAMO:0000014
-        description: Data obtained directly from an Electronic Health Record.
-        title: Electronic Health Record
-        aliases:
-        - medical_record
+      CAMO:0000012:
+        text: CAMO:0000012
+        description: Data obtained directly by research staff examining the participant.
+        meaning: CAMO:0000012
+        title: Interview
+      CAMO:0000013:
+        text: CAMO:0000013
+        description: Data obtained by research staff interviewing participants, representatives,
+          or others.
+        meaning: CAMO:0000013
+        title: Physical Examination
       CAMO:0000010:
         text: CAMO:0000010
         description: Data obtained from a survey or questionnaire given to a participant
           or their representative.
+        meaning: CAMO:0000010
         title: Survey
-        aliases:
-        - participant_or_caregiver_report
       CAMO:0000011:
         text: CAMO:0000011
         description: Data obtained by research staff for the study.
+        meaning: CAMO:0000011
         title: Research Assessment
-        aliases:
-        - investigator_assessment
-      CAMO:0000012:
-        text: CAMO:0000012
-        description: Data obtained by research staff interviewing participants, representatives,
-          or others.
-        title: Interview
-      CAMO:0000013:
-        text: CAMO:0000013
-        description: Data obtained directly by research staff examining the participant.
-        title: Physical Examination
+      CAMO:0000014:
+        text: CAMO:0000014
+        description: Data obtained directly from an Electronic Health Record.
+        meaning: CAMO:0000014
+        title: Electronic Health Record
     reachable_from:
-      source_ontology: camo
+      source_ontology: https://github.com/include-dcc/camo/releases/download/v2026-12-03/camo.owl
       source_nodes:
       - CAMO:0000009
       relationship_types:
       - rdfs:subClassOf
       is_direct: false
-      include_self: true
+      include_self: false
   EnumDataUseModifier:
     name: EnumDataUseModifier
     definition_uri: https://includedcc.org/common-access-model/EnumDataUseModifier
@@ -23714,297 +23499,297 @@ enums:
     description: Definitions of family relations as provided by KIN Ontology.
     from_schema: https://includedcc.org/common-access-model
     permissible_values:
-      KIN:KIN_001:
-        text: KIN:KIN_001
+      KIN:001:
+        text: KIN:001
         description: A relation that indicates that a person is connected to another
           biologically or through a socio-legal relationship.
-        meaning: KIN:KIN_001
+        meaning: KIN:001
         title: isRelativeOf
-      KIN:KIN_053:
-        text: KIN:KIN_053
+      KIN:053:
+        text: KIN:053
         description: A relation between a person and a child of that person's son.
-        meaning: KIN:KIN_053
+        meaning: KIN:053
         title: isPaternalGrandparentOf
-      KIN:KIN_022:
-        text: KIN:KIN_022
+      KIN:022:
+        text: KIN:022
         description: A legal relation between a person and a child that is adopted
           by that person. The adopted child is given the rights, privileges, and duties
           of a biological child by the adoptive person.
-        meaning: KIN:KIN_022
+        meaning: KIN:022
         title: isAdoptiveParentOf
-      KIN:KIN_027:
-        text: KIN:KIN_027
+      KIN:027:
+        text: KIN:027
         description: A relation that indicates that a person is the biological mother
           of another person.
-        meaning: KIN:KIN_027
+        meaning: KIN:027
         title: isBiologicalMotherOf
-      KIN:KIN_039:
-        text: KIN:KIN_039
+      KIN:039:
+        text: KIN:039
         description: A relation between the child and a woman who carried a fertilised
           egg in her womb and gave birth to a child on behalf of the mother.
-        meaning: KIN:KIN_039
+        meaning: KIN:039
         title: hasGestationalCarrier
-      KIN:KIN_038:
-        text: KIN:KIN_038
+      KIN:038:
+        text: KIN:038
         description: A relation between a fertile woman who donated an egg to another
           woman to help her conceive and the child.
-        meaning: KIN:KIN_038
+        meaning: KIN:038
         title: isOvumDonorOf
-      KIN:KIN_051:
-        text: KIN:KIN_051
+      KIN:051:
+        text: KIN:051
         description: A socio-legal relationship between two people who used to live
           together, share a common domestic life and are closely related biologically
           (second cousins or closer), and have now separated.
-        meaning: KIN:KIN_051
+        meaning: KIN:051
         title: isSeparatedConsanguineousPartnerOf
-      KIN:KIN_010:
-        text: KIN:KIN_010
+      KIN:010:
+        text: KIN:010
         description: A relation between two people born at the same birth from a single
           fertilised ovum that splits.
-        meaning: KIN:KIN_010
+        meaning: KIN:010
         title: isMonozygoticMultipleBirthSiblingOf
-      KIN:KIN_055:
-        text: KIN:KIN_055
+      KIN:055:
+        text: KIN:055
         description: A relation between two people that share the same biological
           father.
-        meaning: KIN:KIN_055
+        meaning: KIN:055
         title: isPaternalHalfSiblingOf
-      KIN:KIN_008:
-        text: KIN:KIN_008
+      KIN:008:
+        text: KIN:008
         description: A relation between two people that have both biological parents
           in common.
-        meaning: KIN:KIN_008
+        meaning: KIN:008
         title: isFullsiblingOf
-      KIN:KIN_052:
-        text: KIN:KIN_052
+      KIN:052:
+        text: KIN:052
         description: A relation between a person and a child of that person's daughter.
-        meaning: KIN:KIN_052
+        meaning: KIN:052
         title: isMaternalGrandparentOf
-      KIN:KIN_028:
-        text: KIN:KIN_028
+      KIN:028:
+        text: KIN:028
         description: A relation that indicates that a person is the biological father
           of another person.
-        meaning: KIN:KIN_028
+        meaning: KIN:028
         title: isBiologicalFatherOf
-      KIN:KIN_013:
-        text: KIN:KIN_013
+      KIN:013:
+        text: KIN:013
         description: A relation that indicates that a person is the sibling of a parent
           of another person.
-        meaning: KIN:KIN_013
+        meaning: KIN:013
         title: isParentalSiblingOf
-      KIN:KIN_003:
-        text: KIN:KIN_003
+      KIN:003:
+        text: KIN:003
         description: A relation that indicates that a person is the biological parent
           of another person.
-        meaning: KIN:KIN_003
+        meaning: KIN:003
         title: isBiologicalParentOf
-      KIN:KIN_059:
-        text: KIN:KIN_059
+      KIN:059:
+        text: KIN:059
         description: A relation between a man and the child of that man's brother.
-        meaning: KIN:KIN_059
+        meaning: KIN:059
         title: isPaternalUncleOf
-      KIN:KIN_005:
-        text: KIN:KIN_005
+      KIN:005:
+        text: KIN:005
         description: A relation between the woman who carried a fertilised egg in
           her womb and gave birth to a child on behalf of the mother, and the child.
-        meaning: KIN:KIN_005
+        meaning: KIN:005
         title: isGestationalCarrierOf
-      KIN:KIN_023:
-        text: KIN:KIN_023
+      KIN:023:
+        text: KIN:023
         description: A relation between a person and a child, where the person is
           married to the father or mother of a child but who is not that child's own
           father or mother.
-        meaning: KIN:KIN_023
+        meaning: KIN:023
         title: isStepParentOf
-      KIN:KIN_036:
-        text: KIN:KIN_036
+      KIN:036:
+        text: KIN:036
         description: A relation between a person and a parent of that person's parent.
-        meaning: KIN:KIN_036
+        meaning: KIN:036
         title: isGrandchildOf
-      KIN:KIN_025:
-        text: KIN:KIN_025
+      KIN:025:
+        text: KIN:025
         description: A relation between children born of two different families who
           have been joined by marriage, defacto or otherwise, of at least one of their
           respective parents.
-        meaning: KIN:KIN_025
+        meaning: KIN:025
         title: isStepSiblingOf
-      KIN:KIN_058:
-        text: KIN:KIN_058
+      KIN:058:
+        text: KIN:058
         description: A relation between a man and the child of that man's sister.
-        meaning: KIN:KIN_058
+        meaning: KIN:058
         title: isMaternalUncleOf
-      KIN:KIN_004:
-        text: KIN:KIN_004
+      KIN:004:
+        text: KIN:004
         description: A relation between a man who donated his sperm and the child.
-        meaning: KIN:KIN_004
+        meaning: KIN:004
         title: isSpermDonorOf
-      KIN:KIN_024:
-        text: KIN:KIN_024
+      KIN:024:
+        text: KIN:024
         description: A relation between two people that has all or some of the characteristics
           of a sibling relationship.
-        meaning: KIN:KIN_024
+        meaning: KIN:024
         title: isSiblingFigureOf
-      KIN:KIN_009:
-        text: KIN:KIN_009
+      KIN:009:
+        text: KIN:009
         description: A relation between two people born at the same birth.
-        meaning: KIN:KIN_009
+        meaning: KIN:009
         title: isMultipleBirthSiblingOf
-      KIN:KIN_061:
-        text: KIN:KIN_061
+      KIN:061:
+        text: KIN:061
         description: A relation between a woman and the child of that woman's brother.
-        meaning: KIN:KIN_061
+        meaning: KIN:061
         title: isPaternalAuntOf
-      KIN:KIN_060:
-        text: KIN:KIN_060
+      KIN:060:
+        text: KIN:060
         description: A relation between a woman and the child of that woman's sister.
-        meaning: KIN:KIN_060
+        meaning: KIN:060
         title: isMaternalAuntOf
-      KIN:KIN_029:
-        text: KIN:KIN_029
+      KIN:029:
+        text: KIN:029
         description: "A relation between a woman that has donated mitochondria and\
           \ a child. Mitochondrial donation involves removing the nuclear DNA from\
           \ a woman\u2019s ovum containing faulty mitochondria and inserting it into\
           \ a healthy donor ovum, which has had its nuclear DNA removed."
-        meaning: KIN:KIN_029
+        meaning: KIN:029
         title: isMitochondrialDonorOf
-      KIN:KIN_047:
-        text: KIN:KIN_047
+      KIN:047:
+        text: KIN:047
         description: A relation between a person and a parent of that person's grandparent.
-        meaning: KIN:KIN_047
+        meaning: KIN:047
         title: isGreatGrandchildOf
-      KIN:KIN_021:
-        text: KIN:KIN_021
+      KIN:021:
+        text: KIN:021
         description: A relation between a person and a child that temporarily enters
           into his or her family for a period of time, without becoming the child's
           legal parent.
-        meaning: KIN:KIN_021
+        meaning: KIN:021
         title: isFosterParentOf
-      KIN:KIN_057:
-        text: KIN:KIN_057
+      KIN:057:
+        text: KIN:057
         description: A relation between children born of two different families who
           have been joined by marriage, defacto or otherwise. One is a biological
           child and the other is a step child of the same man.
-        meaning: KIN:KIN_057
+        meaning: KIN:057
         title: isPaternalStepSiblingOf
-      KIN:KIN_030:
-        text: KIN:KIN_030
+      KIN:030:
+        text: KIN:030
         description: A socio-legal relationship between two people who live together,
           share a common domestic life and are closely related biologically (second
           cousins or closer).
-        meaning: KIN:KIN_030
+        meaning: KIN:030
         title: isConsanguineousPartnerOf
-      KIN:KIN_046:
-        text: KIN:KIN_046
+      KIN:046:
+        text: KIN:046
         description: A relation that indicates that a person has a parental sibling
           relationship with another person, i.e., the other person is the sibling
           of a parent.
-        meaning: KIN:KIN_046
+        meaning: KIN:046
         title: hasParentalSibling
-      KIN:KIN_012:
-        text: KIN:KIN_012
+      KIN:012:
+        text: KIN:012
         description: A relation between two people that have a single biological parent
           in common.
-        meaning: KIN:KIN_012
+        meaning: KIN:012
         title: isHalfSiblingOf
-      KIN:KIN_014:
-        text: KIN:KIN_014
+      KIN:014:
+        text: KIN:014
         description: A relation between a person and a child of that person's uncle
           or aunt.
-        meaning: KIN:KIN_014
+        meaning: KIN:014
         title: isCousinOf
-      KIN:KIN_015:
-        text: KIN:KIN_015
+      KIN:015:
+        text: KIN:015
         description: A relation between a person and a child of that person's mother's
           sibling.
-        meaning: KIN:KIN_015
+        meaning: KIN:015
         title: isMaternalCousinOf
-      KIN:KIN_050:
-        text: KIN:KIN_050
+      KIN:050:
+        text: KIN:050
         description: A socio-legal relationship between two people who used to live
           together and share a common domestic life, but have now separated.
-        meaning: KIN:KIN_050
+        meaning: KIN:050
         title: isSeparatedPartnerOf
-      KIN:KIN_056:
-        text: KIN:KIN_056
+      KIN:056:
+        text: KIN:056
         description: A relation between children born of two different families who
           have been joined by marriage, defacto or otherwise. One is a biological
           child and the other is a step child of the same woman.
-        meaning: KIN:KIN_056
+        meaning: KIN:056
         title: isMaternalStepSiblingOf
-      KIN:KIN_032:
-        text: KIN:KIN_032
+      KIN:032:
+        text: KIN:032
         description: A relation that indicates that a person is the biological child
           of another person.
-        meaning: KIN:KIN_032
+        meaning: KIN:032
         title: isBiologicalChildOf
-      KIN:KIN_020:
-        text: KIN:KIN_020
+      KIN:020:
+        text: KIN:020
         description: A relation between a person who is regarded as having all or
           some of the characteristics of a parent and the child.
-        meaning: KIN:KIN_020
+        meaning: KIN:020
         title: isParentFigureOf
-      KIN:KIN_007:
-        text: KIN:KIN_007
+      KIN:007:
+        text: KIN:007
         description: A relation between two people that have one or both biological
           parents in common.
-        meaning: KIN:KIN_007
+        meaning: KIN:007
         title: isBiologicalSiblingOf
-      KIN:KIN_002:
-        text: KIN:KIN_002
+      KIN:002:
+        text: KIN:002
         description: A relation that indicates that a person is related to another
           person biologically.
-        meaning: KIN:KIN_002
+        meaning: KIN:002
         title: isBiologicalRelativeOf
-      KIN:KIN_018:
-        text: KIN:KIN_018
+      KIN:018:
+        text: KIN:018
         description: A relation between a person and a child of that person's grandchild.
-        meaning: KIN:KIN_018
+        meaning: KIN:018
         title: isGreatGrandparentOf
-      KIN:KIN_011:
-        text: KIN:KIN_011
+      KIN:011:
+        text: KIN:011
         description: A relation between two people born at the same birth from fertilisation
           of more than two ovums discharged in a single ovarian cycle.
-        meaning: KIN:KIN_011
+        meaning: KIN:011
         title: isPolyzygoticMultipleBirthSiblingOf
-      KIN:KIN_006:
-        text: KIN:KIN_006
+      KIN:006:
+        text: KIN:006
         description: A relation between the woman who carried her fertilised egg in
           her womb and gave birth to a child on behalf of the mother, and the child.
-        meaning: KIN:KIN_006
+        meaning: KIN:006
         title: isSurrogateOvumDonorOf
-      KIN:KIN_017:
-        text: KIN:KIN_017
+      KIN:017:
+        text: KIN:017
         description: A relation between a person and a child of that person's child.
-        meaning: KIN:KIN_017
+        meaning: KIN:017
         title: isGrandparentOf
-      KIN:KIN_016:
-        text: KIN:KIN_016
+      KIN:016:
+        text: KIN:016
         description: A relation between a person and a child of that person's father's
           sibling.
-        meaning: KIN:KIN_016
+        meaning: KIN:016
         title: isPaternalCousinOf
-      KIN:KIN_026:
-        text: KIN:KIN_026
+      KIN:026:
+        text: KIN:026
         description: A socio-legal relationship between two people who live together
           and share a common domestic life.
-        meaning: KIN:KIN_026
+        meaning: KIN:026
         title: isPartnerOf
-      KIN:KIN_019:
-        text: KIN:KIN_019
+      KIN:019:
+        text: KIN:019
         description: A social or legal relationship between two people, for example,
           an adoptive parent.
-        meaning: KIN:KIN_019
+        meaning: KIN:019
         title: isSocialLegalRelativeOf
-      KIN:KIN_054:
-        text: KIN:KIN_054
+      KIN:054:
+        text: KIN:054
         description: A relation between two people that share the same biological
           mother.
-        meaning: KIN:KIN_054
+        meaning: KIN:054
         title: isMaternalHalfSiblingOf
     reachable_from:
       source_ontology: http://purl.org/ga4gh/kin.owl
       source_nodes:
-      - KIN:KIN_001
+      - KIN:001
       relationship_types:
       - rdfs:subClassOf
       is_direct: false
@@ -24036,55 +23821,49 @@ enums:
     description: Enumerations describing research family type
     from_schema: https://includedcc.org/common-access-model
     permissible_values:
-      CAMO:0000002:
-        text: CAMO:0000002
-        description: This family study includes at a minimum one parent and one child.
-        title: Parent(s) and Child(ren)
-      CAMO:0000003:
-        text: CAMO:0000003
-        description: This family study includes at a minimum one parent and one affected
-          child.
-        title: Duo
-        aliases:
-        - duo
-      CAMO:0000004:
-        text: CAMO:0000004
-        description: This family study includes at a minimum two parents of one affected
-          child.
-        title: Trio
-        aliases:
-        - trio
+      CAMO:0000006:
+        text: CAMO:0000006
+        meaning: CAMO:0000006
+        title: Case Only
+      CAMO:0000007:
+        text: CAMO:0000007
+        meaning: CAMO:0000007
+        title: Proband Only
       CAMO:0000005:
         text: CAMO:0000005
         description: This family study includes at a minimum two parents of one affected
           child and at least one other child.
+        meaning: CAMO:0000005
         title: Trio+
-        aliases:
-        - trio_plus
-      CAMO:0000006:
-        text: CAMO:0000006
-        description: This family study includes only one or more cases.
-        title: Case Only
-      CAMO:0000007:
-        text: CAMO:0000007
-        description: This family study includes only one or more probands.
-        title: Proband Only
-        aliases:
-        - proband_only
+      CAMO:0000003:
+        text: CAMO:0000003
+        description: This family study includes at a minimum one parent and one affected
+          child.
+        meaning: CAMO:0000003
+        title: Duo
+      CAMO:0000004:
+        text: CAMO:0000004
+        description: This family study includes at a minimum two parents of one affected
+          child.
+        meaning: CAMO:0000004
+        title: Trio
       CAMO:0000008:
         text: CAMO:0000008
-        description: This family study includes only one or more controls.
+        meaning: CAMO:0000008
         title: Control Only
-        aliases:
-        - control_only
+      CAMO:0000002:
+        text: CAMO:0000002
+        description: This family study includes at a minimum one parent and one child.
+        meaning: CAMO:0000002
+        title: Parent(s) and Child(ren)
     reachable_from:
-      source_ontology: camo
+      source_ontology: https://github.com/include-dcc/camo/releases/download/v2026-12-03/camo.owl
       source_nodes:
       - CAMO:0000001
       relationship_types:
       - rdfs:subClassOf
       is_direct: false
-      include_self: true
+      include_self: false
   EnumFileHashType:
     name: EnumFileHashType
     definition_uri: https://includedcc.org/common-access-model/EnumFileHashType
@@ -24093,43 +23872,31 @@ enums:
     permissible_values:
       MS:1000568:
         text: MS:1000568
-        description: MD5 (Message-Digest algorithm 5) is a (now deprecated) cryptographic
-          hash function with a 128-bit hash value used to check the integrity of files.
+        meaning: MS:1000568
         title: MD5
-        aliases:
-        - md5
+      MS:1000569:
+        text: MS:1000569
+        meaning: MS:1000569
+        title: SHA-1
       CAMO:0000022:
         text: CAMO:0000022
         description: The entity tag is a hash of the object. The ETag reflects changes
           only to the contents of an object, not its metadata. The ETag may or may
           not be an MD5 digest of the object data.
+        meaning: CAMO:0000022
         title: ETag
-        aliases:
-        - etag
-      MS:1000569:
-        text: MS:1000569
-        description: SHA-1 (Secure Hash Algorithm-1) is a cryptographic hash function
-          designed by the National Security Agency (NSA). It is also used to verify
-          file integrity. Since 2011 it has been deprecated by the NIST as a U. S.
-          government standard.
-        title: SHA-1
-        aliases:
-        - sha1
       MS:1003151:
         text: MS:1003151
-        description: SHA-256 (member of Secure Hash Algorithm-2 family) is a cryptographic
-          hash function designed by the National Security Agency (NSA) and published
-          by the NIST as a U. S. government standard. It is also used to verify file
-          integrity.
+        meaning: MS:1003151
         title: SHA-256
     reachable_from:
-      source_ontology: camo
+      source_ontology: https://github.com/include-dcc/camo/releases/download/v2026-12-03/camo.owl
       source_nodes:
       - MS:1000561
       relationship_types:
       - rdfs:subClassOf
       is_direct: false
-      include_self: true
+      include_self: false
   EnumLaterality:
     name: EnumLaterality
     definition_uri: https://includedcc.org/common-access-model/EnumLaterality
@@ -28587,40 +28354,35 @@ enums:
       CAMO:0000024:
         text: CAMO:0000024
         description: Study participant with consent, assent, or waiver of consent.
+        meaning: CAMO:0000024
         title: Participant
-        aliases:
-        - participant
+      CAMO:0000028:
+        text: CAMO:0000028
+        description: A group of entities or things being assessed as a whole.
+        meaning: CAMO:0000028
+        title: Group
       CAMO:0000025:
         text: CAMO:0000025
         description: An individual not directly participating in a study, eg, the
           subject of a reported family history.
+        meaning: CAMO:0000025
         title: Non-Participant
-        aliases:
-        - non_participant
       CAMO:0000026:
         text: CAMO:0000026
+        meaning: CAMO:0000026
         title: Cell Line
-        aliases:
-        - cell_line
       CAMO:0000027:
         text: CAMO:0000027
+        meaning: CAMO:0000027
         title: Animal Model
-        aliases:
-        - animal_model
-      CAMO:0000028:
-        text: CAMO:0000028
-        description: A group of entities or things being assessed as a whole.
-        title: Group
-        aliases:
-        - group
     reachable_from:
-      source_ontology: camo
+      source_ontology: https://github.com/include-dcc/camo/releases/download/v2026-12-03/camo.owl
       source_nodes:
       - CAMO:0000023
       relationship_types:
       - rdfs:subClassOf
       is_direct: false
-      include_self: true
+      include_self: false
   EnumUnknown:
     name: EnumUnknown
     definition_uri: https://includedcc.org/common-access-model/EnumUnknown
@@ -28664,20 +28426,327 @@ enums:
         title: Alive
         aliases:
         - alive
-  EnumOutcomeDiseaseRelated:
-    name: EnumOutcomeDiseaseRelated
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/EnumOutcomeDiseaseRelated/EnumOutcomeDiseaseRelated
-    description: Whether an Outcome is related to the disease(s) under study, from
-      kf_lib_data_ingest.common.constants.OUTCOME.DISEASE_RELATED.
-    title: Outcome Disease Related
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model/EnumOutcomeDiseaseRelated
+  EnumLibraryStrand:
+    name: EnumLibraryStrand
+    definition_uri: https://includedcc.org/common-access-model/EnumLibraryStrand
+    description: Sequencing library strandedness, indicating whether the library is
+      single-stranded, double-stranded, or unstranded.
+    title: Library Strand
+    from_schema: https://includedcc.org/common-access-model
     permissible_values:
-      'True':
-        text: 'True'
-        title: 'Yes'
-      'False':
-        text: 'False'
-        title: 'No'
+      NCIT:C150427:
+        text: NCIT:C150427
+        description: Non-directional sequencing, where the reads can map from either
+          the transcript strand or its complement.
+        meaning: NCIT:C150427
+        title: Unstranded Library Sequencing
+      NCIT:C150428:
+        text: NCIT:C150428
+        description: Directional sequencing, where the first read (or the only read
+          in case of single end reads) is from the complement strand.
+        meaning: NCIT:C150428
+        title: First-strand Library Sequencing
+      NCIT:C150426:
+        text: NCIT:C150426
+        description: Directional sequencing, where the first read of the read pair
+          (or in case of single end reads, the only read) is from the transcript strand.
+        meaning: NCIT:C150426
+        title: Second-strand Library Sequencing
+  EnumLibrarySelection:
+    name: EnumLibrarySelection
+    definition_uri: https://includedcc.org/common-access-model/EnumLibrarySelection
+    from_schema: https://includedcc.org/common-access-model
+    permissible_values:
+      NCIT:C163986:
+        text: NCIT:C163986
+        description: A genomic library where the sample has been subjected to enrichment
+          via nucleic acid hybridization.
+        meaning: NCIT:C163986
+        title: Hybrid Selected Genomic Library
+      NCIT:C163987:
+        text: NCIT:C163987
+        description: A genomic library where the sample has been subjected to enrichment
+          via binding to a target protein or oligonucleotide prior to molecular analysis.
+        meaning: NCIT:C163987
+        title: Affinity Enriched Genomic Library
+      NCIT:C163988:
+        text: NCIT:C163988
+        description: A genomic library where the sample has been subjected to enrichment
+          via binding to immobilized poly-T oligonucleotides, which will preferentially
+          isolate polyadenylated (poly-A) RNAs.
+        meaning: NCIT:C163988
+        title: Poly-A Enriched Genomic Library
+      NCIT:C163989:
+        text: NCIT:C163989
+        description: A genomic library constructed to generate random DNA fragments
+          by subjecting a genomic sample to either amplification using random primers
+          or fragmentation via exposure to restriction enzymes or shear stress. The
+          fragments can then be cloned or sequenced directly.
+        meaning: NCIT:C163989
+        title: Randomly Selected Genomic Library
+      NCIT:C163990:
+        text: NCIT:C163990
+        description: A genomic library where the sample has been subjected to a ribosomal
+          RNA depletion step before it is amplified.
+        meaning: NCIT:C163990
+        title: rRNA Depleted Genomic Library
+      NCIT:C163991:
+        text: NCIT:C163991
+        description: A RNA library that has been fractionated by size exclusion methods
+          to enrich for microRNAs.
+        meaning: NCIT:C163991
+        title: miRNA Size Fractionated Genomic Library
+      NCIT:C17003:
+        text: NCIT:C17003
+        description: A method for amplifying a DNA base sequence using multiple rounds
+          of heat denaturation of the DNA and annealing of oligonucleotide primers
+          complementary to flanking regions in the presence of a heat-stable polymerase.
+          This results in duplication of the targeted DNA region. Newly synthesized
+          DNA strands can subsequently serve as additional templates for the same
+          primer sequences, so that successive rounds of primer annealing, strand
+          elongation, and dissociation produce rapid and highly specific amplification
+          of the desired sequence. PCR also can be used to detect the existence of
+          the defined sequence in a DNA sample.
+        meaning: NCIT:C17003
+        title: Polymerase Chain Reaction
+    reachable_from:
+      source_ontology: bioregistry:ncit
+      source_nodes:
+      - NCIT:C15241
+      relationship_types:
+      - rdfs:subClassOf
+      is_direct: false
+      include_self: false
+  EnumSequencingInstrument:
+    name: EnumSequencingInstrument
+    definition_uri: https://includedcc.org/common-access-model/EnumSequencingInstrument
+    title: Sequencing Instrument
+    from_schema: https://includedcc.org/common-access-model
+    permissible_values:
+      OBI:0002129:
+        text: OBI:0002129
+        description: A DNA sequencer that consists of a set of 10 HiSeq X Sequencing
+          Systems.
+        meaning: OBI:0002129
+        title: Illumina HiSeq X Ten
+  EnumSequencingMode:
+    name: EnumSequencingMode
+    definition_uri: https://includedcc.org/common-access-model/EnumSequencingMode
+    title: Sequencing Mode
+    from_schema: https://includedcc.org/common-access-model
+    permissible_values:
+      CAMO:0000030:
+        text: CAMO:0000030
+        description: Multi-pass reads of libraries with shorter DNA inserts (10kb-30kb).
+        meaning: CAMO:0000030
+        title: Circular Consensus Sequencing (CCS)
+      CAMO:0000031:
+        text: CAMO:0000031
+        description: Typically single-pass reads of libraries with long DNA inserts
+          (>30kb in length).
+        meaning: CAMO:0000031
+        title: Continuous Long Reads Sequencing (CLR)
+    reachable_from:
+      source_ontology: https://github.com/include-dcc/camo/releases/download/v2026-12-03/camo.owl
+      source_nodes:
+      - CAMO:0000029
+      relationship_types:
+      - rdfs:subClassOf
+      is_direct: false
+      include_self: false
+  EnumSequencingPlatform:
+    name: EnumSequencingPlatform
+    definition_uri: https://includedcc.org/common-access-model/EnumSequencingPlatform
+    title: Sequencing Platform
+    from_schema: https://includedcc.org/common-access-model
+    permissible_values:
+      NCIT:C146815:
+        text: NCIT:C146815
+        description: Complete Genomics Sequencing
+        meaning: NCIT:C146815
+        title: Complete Genomics Sequencing
+      NCIT:C146811:
+        text: NCIT:C146811
+        description: ABI SOLiD Sequencing
+        meaning: NCIT:C146811
+        title: ABI SOLiD Sequencing
+      NCIT:C146817:
+        text: NCIT:C146817
+        description: Illumina Sequencing
+        meaning: NCIT:C146817
+        title: Illumina Sequencing
+      NCIT:C146809:
+        text: NCIT:C146809
+        description: 454 Sequencing
+        meaning: NCIT:C146809
+        title: 454 Sequencing
+      NCIT:C146818:
+        text: NCIT:C146818
+        description: Nanopore Sequencing
+        meaning: NCIT:C146818
+        title: Nanopore Sequencing
+      NCIT:C146819:
+        text: NCIT:C146819
+        description: SMRT Sequencing
+        meaning: NCIT:C146819
+        title: SMRT Sequencing
+      NCIT:C125894:
+        text: NCIT:C125894
+        description: Ion Semiconductor Sequencing
+        meaning: NCIT:C125894
+        title: Ion Semiconductor Sequencing
+    reachable_from:
+      source_ontology: bioregistry:ncit
+      source_nodes:
+      - NCIT:C146815
+      - NCIT:C146811
+      - NCIT:C146817
+      - NCIT:C146809
+      - NCIT:C146818
+      - NCIT:C146819
+      - NCIT:C125894
+      is_direct: false
+      include_self: true
+  EnumSequencingStrategy:
+    name: EnumSequencingStrategy
+    definition_uri: https://includedcc.org/common-access-model/EnumSequencingStrategy
+    from_schema: https://includedcc.org/common-access-model
+    permissible_values:
+      NCIT:C101294:
+        text: NCIT:C101294
+        description: A procedure that can determine the DNA sequence for nearly the
+          entire genome of an individual.
+        meaning: NCIT:C101294
+        title: Whole Genome Sequencing
+      NCIT:C101295:
+        text: NCIT:C101295
+        description: A procedure that can determine the DNA sequence for all of the
+          exons in an individual.
+        meaning: NCIT:C101295
+        title: Whole Exome Sequencing
+      NCIT:C192768:
+        text: NCIT:C192768
+        description: The determination of the sequence of purines and pyrimidines
+          in a sample containing ribonucleic acid (RNA).
+        meaning: NCIT:C192768
+        title: RNA Sequence Analysis
+      NCIT:C156057:
+        text: NCIT:C156057
+        description: A next-generation or massively parallel high-throughput DNA sequencing-based
+          procedure that can identify and quantify the microRNA sequences present
+          in a biological sample.
+        meaning: NCIT:C156057
+        title: MicroRNA Sequencing
+      NCIT:C171152:
+        text: NCIT:C171152
+        description: A procedure that can determine the nucleotide sequence for all
+          of the RNA transcripts in an amplified nucleotide sample that was derived
+          from a single cell.
+        meaning: NCIT:C171152
+        title: Single Cell RNA Sequencing
+      NCIT:C198412:
+        text: NCIT:C198412
+        description: An application of next-generation targeted sequencing where the
+          sequencing primers are designed to specifically target a panel of multiple
+          genes or loci of interest.
+        meaning: NCIT:C198412
+        title: Multi-gene Panel Sequencing
+      NCIT:C158253:
+        text: NCIT:C158253
+        description: A DNA sequencing technique in which selected regions of an individual's
+          genome are sequenced.
+        meaning: NCIT:C158253
+        title: Targeted Genome Sequencing
+      NCIT:C158252:
+        text: NCIT:C158252
+        description: A type of whole transcriptome shotgun sequencing technique in
+          which select portions of the transcriptome are selected for sequencing.
+        meaning: NCIT:C158252
+        title: Targeted Transcriptome Sequencing
+      NCIT:C165222:
+        text: NCIT:C165222
+        description: The use of a high-throughput microarray where all of the known
+          CpG islands either in a single specimen or all of the known promoter sequences
+          of a specimen or a population group are coupled to beads or microwells to
+          determine which are methylated
+        meaning: NCIT:C165222
+        title: DNA Methylation Array
+      NCIT:C20085:
+        text: NCIT:C20085
+        description: The global analysis of cellular proteins. Proteomics uses a combination
+          of sophisticated techniques including two-dimensional (2D) gel electrophoresis,
+          image analysis, mass spectrometry, amino acid sequencing, and bio-informatics
+          to resolve comprehensively, to quantify, and to characterize proteins. The
+          application of proteomics provides major opportunities to elucidate disease
+          mechanisms and to identify new diagnostic markers and therapeutic targets.
+        meaning: NCIT:C20085
+        title: Proteomics
+      NCIT:C146818:
+        text: NCIT:C146818
+        description: A proprietary next-generation DNA sequencing technology from
+          Oxford Nanopore Technologies that can directly identify and sequence a DNA
+          molecule as it passes through a nanopore, driven by electrophoresis.
+        meaning: NCIT:C146818
+        title: Oxford Nanopore Sequencing
+  EnumReadGroupQualityScale:
+    name: EnumReadGroupQualityScale
+    definition_uri: https://includedcc.org/common-access-model/EnumReadGroupQualityScale
+    description: Quality score encoding used in FASTQ files, from the LinkML valuesets
+      SequenceQualityEncoding.
+    title: Read Group Quality Scale
+    from_schema: https://includedcc.org/common-access-model
+    permissible_values:
+      valuesets:SequenceQualityEncoding#ILLUMINA_1_3:
+        text: valuesets:SequenceQualityEncoding#ILLUMINA_1_3
+        description: Illumina 1.3+ (PHRED+64, ASCII offset 64)
+        meaning: valuesets:SequenceQualityEncoding#ILLUMINA_1_3
+        title: ILLUMINA_1_3
+      valuesets:SequenceQualityEncoding#ILLUMINA_1_5:
+        text: valuesets:SequenceQualityEncoding#ILLUMINA_1_5
+        description: Illumina 1.5+ (PHRED+64, special handling for 0-2)
+        meaning: valuesets:SequenceQualityEncoding#ILLUMINA_1_5
+        title: ILLUMINA_1_5
+      valuesets:SequenceQualityEncoding#ILLUMINA_1_8:
+        text: valuesets:SequenceQualityEncoding#ILLUMINA_1_8
+        description: Illumina 1.8+ (PHRED+33, modern standard)
+        meaning: valuesets:SequenceQualityEncoding#ILLUMINA_1_8
+        title: ILLUMINA_1_8
+      SANGER:
+        text: SANGER
+        description: Sanger/Phred+33 (PHRED scores, ASCII offset 33)
+        meaning: valuesets:SequenceQualityEncoding#SANGER
+        title: SANGER
+      SOLEXA:
+        text: SOLEXA
+        description: Solexa+64 (Solexa scores, ASCII offset 64)
+        meaning: valuesets:SequenceQualityEncoding#SOLEXA
+        title: SOLEXA
+    reachable_from:
+      source_ontology: linkml:valuesets
+      source_nodes:
+      - SequenceQualityEncoding
+      relationship_types:
+      - rdfs:subClassOf
+      is_direct: false
+      include_self: false
+  EnumReferenceGenome:
+    name: EnumReferenceGenome
+    definition_uri: https://includedcc.org/common-access-model/EnumReferenceGenome
+    title: Reference Genome
+    from_schema: https://includedcc.org/common-access-model
+    permissible_values:
+      loinc:LA14029-5:
+        text: loinc:LA14029-5
+        meaning: loinc:LA14029-5
+        title: GRCh37
+      loinc:LA26806-2:
+        text: loinc:LA26806-2
+        meaning: loinc:LA26806-2
+        title: GRCh38
+      loinc:LA14025-3:
+        text: loinc:LA14025-3
+        meaning: loinc:LA14025-3
+        title: hg19
   EnumSequencingCenter:
     name: EnumSequencingCenter
     definition_uri: https://w3id.org/carrollaboratory/kf-access-model/EnumSequencingCenter/EnumSequencingCenter
@@ -28790,118 +28859,6 @@ enums:
       SC_8JXH42X1:
         text: SC_8JXH42X1
         title: Fred Hutchinson Cancer Research Center
-  EnumSpecimenComposition:
-    name: EnumSpecimenComposition
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/EnumSpecimenComposition/EnumSpecimenComposition
-    description: Material composition of a specimen, from kf_lib_data_ingest.common.constants.SPECIMEN.COMPOSITION.
-    title: Specimen Composition
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model/EnumSpecimenComposition
-    permissible_values:
-      blood:
-        text: blood
-        title: Peripheral Whole Blood
-      bone:
-        text: bone
-        title: Bone
-      bone_marrow:
-        text: bone_marrow
-        title: Bone Marrow
-      buccal_swab:
-        text: buccal_swab
-        title: Buccal Cells
-      ebvi:
-        text: ebvi
-        title: Epstein-Barr Virus Immortalized Cells
-      fibroblasts:
-        text: fibroblasts
-        title: Fibroblasts
-      line:
-        text: line
-        title: Derived Cell Line
-      lymphoblastoid_cell_lines:
-        text: lymphoblastoid_cell_lines
-        title: Lymphoblastoid Cell Lines
-      lymphocytes:
-        text: lymphocytes
-        title: Lymphocytes
-      mnc:
-        text: mnc
-        title: Mononuclear Cells
-      plasma:
-        text: plasma
-        title: Plasma
-      saliva:
-        text: saliva
-        title: Saliva
-      tissue:
-        text: tissue
-        title: Solid Tissue
-      xenograft:
-        text: xenograft
-        title: Xenograft Tissue
-  EnumConsentType:
-    name: EnumConsentType
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/EnumConsentType/EnumConsentType
-    description: Data Use Ontology-style consent short names used by Kids First, from
-      kf_lib_data_ingest.common.constants.CONSENT_TYPE.
-    title: Consent Type
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model/EnumConsentType
-    permissible_values:
-      DS-OBDR-MDS:
-        text: DS-OBDR-MDS
-        description: Disease-Specific (Orofacial birth defects and related phenotypes,
-          MDS). Use of the data must be related to Orofacial birth defects and related
-          phenotypes; includes methods development research.
-        title: DS-OBDR-MDS
-      DS-OBD-MDS:
-        text: DS-OBD-MDS
-        description: Disease-Specific (Orofacial birth defects, MDS). Use of the data
-          must be related to Orofacial birth defects; includes methods development
-          research.
-        title: DS-OBD-MDS
-      DS-OC-PUB-MDS:
-        text: DS-OC-PUB-MDS
-        description: Disease-Specific (Oral Clefts, PUB, MDS). Use of the data must
-          be related to Oral Clefts; requestor agrees to make results publicly available;
-          includes methods development research.
-        title: DS-OC-PUB-MDS
-      HMB-MDS:
-        text: HMB-MDS
-        description: Health/Medical/Biomedical (MDS). Limited to health/medical/ biomedical
-          purposes, excludes population origins/ancestry research; includes methods
-          development research.
-        title: HMB-MDS
-      HMB-IRB:
-        text: HMB-IRB
-        description: Health/Medical/Biomedical general research.
-        title: HMB-IRB
-      DS-CHD-IRB:
-        text: DS-CHD-IRB
-        description: Disease specific Cardiac Heart Defect.
-        title: DS-CHD-IRB
-      DS-CHD:
-        text: DS-CHD
-        description: Disease specific Cardiac Heart Defect.
-        title: DS-CHD
-      HMB-NPU:
-        text: HMB-NPU
-        description: Health/Medical/Biomedical (NPU). Limited to health/medical/ biomedical
-          purposes and to not-for-profit organizations.
-        title: HMB-NPU
-      GRU:
-        text: GRU
-        description: General Research Use.
-        title: GRU
-      GRU-NPU:
-        text: GRU-NPU
-        description: General Research Use (NPU). Limited to general research use by
-          not-for-profit organizations.
-        title: GRU-NPU
-      HMB-GSO:
-        text: HMB-GSO
-        description: Health/Medical/Biomedical (GSO). Genetic studies only; no phenotype-only
-          research.
-        title: HMB-GSO
 slots:
   domain:
     name: domain
@@ -28932,9 +28889,6 @@ slots:
     title: Is Proband
     from_schema: https://w3id.org/carrollaboratory/kf-access-model
     slot_uri: kidsfirst:is_proband
-    owner: KFParticipant
-    domain_of:
-    - KFParticipant
     range: boolean
   affected_status:
     name: affected_status
@@ -28947,28 +28901,17 @@ slots:
     domain_of:
     - KFParticipant
     range: boolean
-  source_text_tumor_location:
-    name: source_text_tumor_location
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/source_text_tumor_location
-    description: The tumor location as reported by the source study.
-    title: Source Text Tumor Location
+  tumor_location:
+    name: tumor_location
+    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/tumor_location
+    description: The tumor location in UBERON as reported by the source study.
+    title: Tumor Location
     from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:source_text_tumor_location
+    slot_uri: kidsfirst:tumor_location
     owner: KFSubjectAssertion
     domain_of:
     - KFSubjectAssertion
-    range: string
-  uberon_id_tumor_location:
-    name: uberon_id_tumor_location
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/uberon_id_tumor_location
-    description: The UBERON ontology term for the tumor location.
-    title: UBERON ID Tumor Location
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:uberon_id_tumor_location
-    owner: KFSubjectAssertion
-    domain_of:
-    - KFSubjectAssertion
-    range: uriorcurie
+    range: Concept
   spatial_descriptor:
     name: spatial_descriptor
     definition_uri: https://w3id.org/carrollaboratory/kf-access-model/spatial_descriptor
@@ -28976,10 +28919,6 @@ slots:
     title: Spatial Descriptor
     from_schema: https://w3id.org/carrollaboratory/kf-access-model
     slot_uri: kidsfirst:spatial_descriptor
-    owner: KFAliquot
-    domain_of:
-    - KFSubjectAssertion
-    - KFAliquot
     range: string
   diagnosis_category:
     name: diagnosis_category
@@ -28999,10 +28938,10 @@ slots:
     title: Disease Related
     from_schema: https://w3id.org/carrollaboratory/kf-access-model
     slot_uri: kidsfirst:disease_related
-    owner: KFSubjectAssertion
+    owner: KFParticipant
     domain_of:
-    - KFSubjectAssertion
-    range: EnumOutcomeDiseaseRelated
+    - KFParticipant
+    range: boolean
   has_matched_normal_sample:
     name: has_matched_normal_sample
     definition_uri: https://w3id.org/carrollaboratory/kf-access-model/has_matched_normal_sample
@@ -29010,9 +28949,9 @@ slots:
     title: Has Matched Normal Sample
     from_schema: https://w3id.org/carrollaboratory/kf-access-model
     slot_uri: kidsfirst:has_matched_normal_sample
-    owner: KFAliquot
+    owner: KFSample
     domain_of:
-    - KFAliquot
+    - KFSample
     range: boolean
   cell_entity:
     name: cell_entity
@@ -29021,10 +28960,7 @@ slots:
     title: Cell Entity
     from_schema: https://w3id.org/carrollaboratory/kf-access-model
     slot_uri: kidsfirst:cell_entity
-    owner: KFAliquot
-    domain_of:
-    - KFAliquot
-    range: EnumCellEntity
+    range: string
   external_aliquot_id:
     name: external_aliquot_id
     definition_uri: https://w3id.org/carrollaboratory/kf-access-model/external_aliquot_id
@@ -29032,9 +28968,6 @@ slots:
     title: External Aliquot ID
     from_schema: https://w3id.org/carrollaboratory/kf-access-model
     slot_uri: kidsfirst:external_aliquot_id
-    owner: KFAliquot
-    domain_of:
-    - KFAliquot
     range: string
   sequencing_center_id:
     name: sequencing_center_id
@@ -29043,10 +28976,9 @@ slots:
     title: Sequencing Center ID
     from_schema: https://w3id.org/carrollaboratory/kf-access-model
     slot_uri: kidsfirst:sequencing_center_id
-    owner: SequencingAssay
+    owner: KFBiospecimenCollection
     domain_of:
-    - KFAliquot
-    - SequencingAssay
+    - KFBiospecimenCollection
     range: EnumSequencingCenter
   external_sample_id:
     name: external_sample_id
@@ -29056,52 +28988,30 @@ slots:
     title: External Sample ID
     from_schema: https://w3id.org/carrollaboratory/kf-access-model
     slot_uri: kidsfirst:external_sample_id
-    owner: KFAliquot
-    domain_of:
-    - KFAliquot
     range: string
-  source_text_tissue_type:
-    name: source_text_tissue_type
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/source_text_tissue_type
-    description: The tissue type as reported by the source study.
-    title: Source Text Tissue Type
+  tissue_type:
+    name: tissue_type
+    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/tissue_type
+    description: The type of tissue represented in the specimen.
+    title: Tissue Type
     from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:source_text_tissue_type
-    owner: KFAliquot
+    slot_uri: kidsfirst:tissue_type
+    owner: KFSample
     domain_of:
-    - KFAliquot
-    range: string
-  composition:
-    name: composition
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/composition
-    description: The material composition of the specimen.
-    title: Composition
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:composition
-    owner: KFAliquot
-    domain_of:
-    - KFAliquot
-    range: EnumSpecimenComposition
-  source_text_anatomical_site:
-    name: source_text_anatomical_site
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/source_text_anatomical_site
-    description: The anatomical site of collection, as reported by the source study.
-    title: Source Text Anatomical Site
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:source_text_anatomical_site
-    range: string
-  source_text_tumor_descriptor:
-    name: source_text_tumor_descriptor
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/source_text_tumor_descriptor
+    - KFSample
+    range: uriorcurie
+  tumor_descriptor:
+    name: tumor_descriptor
+    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/tumor_descriptor
     description: The tumor descriptor (eg, Primary, Metastatic) as reported by the
       source study.
-    title: Source Text Tumor Descriptor
+    title: Tumor Descriptor
     from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:source_text_tumor_descriptor
-    owner: KFAliquot
+    slot_uri: kidsfirst:tumor_descriptor
+    owner: KFSample
     domain_of:
-    - KFAliquot
-    range: string
+    - KFSample
+    range: uriorcurie
   ncit_id_tissue_type:
     name: ncit_id_tissue_type
     definition_uri: https://w3id.org/carrollaboratory/kf-access-model/ncit_id_tissue_type
@@ -29109,9 +29019,6 @@ slots:
     title: NCIT ID Tissue Type
     from_schema: https://w3id.org/carrollaboratory/kf-access-model
     slot_uri: kidsfirst:ncit_id_tissue_type
-    owner: KFAliquot
-    domain_of:
-    - KFAliquot
     range: uriorcurie
   ncit_id_anatomical_site:
     name: ncit_id_anatomical_site
@@ -29120,9 +29027,6 @@ slots:
     title: NCIT ID Anatomical Site
     from_schema: https://w3id.org/carrollaboratory/kf-access-model
     slot_uri: kidsfirst:ncit_id_anatomical_site
-    owner: KFAliquot
-    domain_of:
-    - KFAliquot
     range: uriorcurie
   uberon_id_anatomical_site:
     name: uberon_id_anatomical_site
@@ -29131,9 +29035,6 @@ slots:
     title: UBERON ID Anatomical Site
     from_schema: https://w3id.org/carrollaboratory/kf-access-model
     slot_uri: kidsfirst:uberon_id_anatomical_site
-    owner: KFAliquot
-    domain_of:
-    - KFAliquot
     range: uriorcurie
   shipment_origin:
     name: shipment_origin
@@ -29142,21 +29043,10 @@ slots:
     title: Shipment Origin
     from_schema: https://w3id.org/carrollaboratory/kf-access-model
     slot_uri: kidsfirst:shipment_origin
-    owner: KFAliquot
+    owner: KFBiospecimenCollection
     domain_of:
-    - KFAliquot
+    - KFBiospecimenCollection
     range: string
-  shipment_date:
-    name: shipment_date
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/shipment_date
-    description: The date the specimen was shipped.
-    title: Shipment Date
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:shipment_date
-    owner: KFAliquot
-    domain_of:
-    - KFAliquot
-    range: date
   analyte_type:
     name: analyte_type
     definition_uri: https://w3id.org/carrollaboratory/kf-access-model/analyte_type
@@ -29164,10 +29054,10 @@ slots:
     title: Analyte Type
     from_schema: https://w3id.org/carrollaboratory/kf-access-model
     slot_uri: kidsfirst:analyte_type
-    owner: KFAliquot
+    owner: KFSample
     domain_of:
-    - KFAliquot
-    range: EnumAnalyte
+    - KFSample
+    range: uriorcurie
   specimen_status:
     name: specimen_status
     definition_uri: https://w3id.org/carrollaboratory/kf-access-model/specimen_status
@@ -29175,9 +29065,6 @@ slots:
     title: Specimen Status
     from_schema: https://w3id.org/carrollaboratory/kf-access-model
     slot_uri: kidsfirst:specimen_status
-    owner: KFAliquot
-    domain_of:
-    - KFAliquot
     range: Concept
     any_of:
     - range: Concept
@@ -29190,14 +29077,6 @@ slots:
     from_schema: https://w3id.org/carrollaboratory/kf-access-model
     slot_uri: kidsfirst:dbgap_consent_code
     range: string
-  consent_type:
-    name: consent_type
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/consent_type
-    description: The Data Use Ontology-style consent short name for this specimen.
-    title: Consent Type
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:consent_type
-    range: EnumConsentType
   controlled_access:
     name: controlled_access
     definition_uri: https://w3id.org/carrollaboratory/kf-access-model/controlled_access
@@ -29205,9 +29084,6 @@ slots:
     title: Controlled Access
     from_schema: https://w3id.org/carrollaboratory/kf-access-model
     slot_uri: kidsfirst:controlled_access
-    owner: KFFile
-    domain_of:
-    - KFFile
     range: boolean
   is_harmonized:
     name: is_harmonized
@@ -29216,9 +29092,6 @@ slots:
     title: Is Harmonized
     from_schema: https://w3id.org/carrollaboratory/kf-access-model
     slot_uri: kidsfirst:is_harmonized
-    owner: KFFile
-    domain_of:
-    - KFFile
     range: boolean
   file_version_descriptor:
     name: file_version_descriptor
@@ -29227,322 +29100,6 @@ slots:
     title: File Version Descriptor
     from_schema: https://w3id.org/carrollaboratory/kf-access-model
     slot_uri: kidsfirst:file_version_descriptor
-    owner: KFFile
-    domain_of:
-    - KFFile
-    range: string
-  urls:
-    name: urls
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/urls
-    description: The location(s) of this file.
-    title: URLs
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:urls
-    range: uri
-    multivalued: true
-  acl:
-    name: acl
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/acl
-    description: Deprecated access control list for this file. See authz.
-    title: ACL
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:acl
-    owner: KFFile
-    domain_of:
-    - KFFile
-    range: string
-    multivalued: true
-  authz:
-    name: authz
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/authz
-    description: The access control identifiers (eg, dbGaP phs accessions) that gate
-      access to this file.
-    title: Authz
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:authz
-    owner: KFFile
-    domain_of:
-    - KFFile
-    range: string
-    multivalued: true
-  reference_genome:
-    name: reference_genome
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/reference_genome
-    description: The reference genome build this file is aligned to or was generated
-      against.
-    title: Reference Genome
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:reference_genome
-    owner: SequencingAssay
-    domain_of:
-    - SequencingAssay
-    range: EnumReferenceGenome
-  workflow_type:
-    name: workflow_type
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/workflow_type
-    description: 'The type of workflow that produced this file. (Kids First Dataservice
-      field: worflow_type)'
-    title: Workflow Type
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:workflow_type
-    owner: SequencingAssay
-    domain_of:
-    - SequencingAssay
-    range: string
-  workflow_tool:
-    name: workflow_tool
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/workflow_tool
-    description: 'The tool used by the workflow that produced this file. (Kids First
-      Dataservice field: worflow_tool)'
-    title: Workflow Tool
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:workflow_tool
-    owner: SequencingAssay
-    domain_of:
-    - SequencingAssay
-    range: string
-  workflow_version:
-    name: workflow_version
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/workflow_version
-    description: The version of the workflow tool used to produce this file.
-    title: Workflow Version
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:workflow_version
-    owner: SequencingAssay
-    domain_of:
-    - SequencingAssay
-    range: string
-  flow_cell:
-    name: flow_cell
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/flow_cell
-    description: The flow cell identifier for this read group.
-    title: Flow Cell
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:flow_cell
-    owner: RNASeqAssay
-    domain_of:
-    - RNASeqAssay
-    range: string
-  lane_number:
-    name: lane_number
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/lane_number
-    description: The lane number for this read group.
-    title: Lane Number
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:lane_number
-    owner: RNASeqAssay
-    domain_of:
-    - RNASeqAssay
-    range: integer
-  quality_scale:
-    name: quality_scale
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/quality_scale
-    description: The quality score scale used for this read group.
-    title: Quality Scale
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:quality_scale
-    owner: SequencingAssay
-    domain_of:
-    - SequencingAssay
-    range: EnumReadGroupQualityScale
-  library_name:
-    name: library_name
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/library_name
-    description: The name of the sequencing library.
-    title: Library Name
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:library_name
-    owner: SequencingAssay
-    domain_of:
-    - SequencingAssay
-    range: string
-  experiment_date:
-    name: experiment_date
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/experiment_date
-    description: The date the sequencing experiment was performed.
-    title: Experiment Date
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:experiment_date
-    owner: SequencingAssay
-    domain_of:
-    - SequencingAssay
-    range: date
-  experiment_strategy:
-    name: experiment_strategy
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/experiment_strategy
-    description: The sequencing strategy used.
-    title: Experiment Strategy
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:experiment_strategy
-    owner: SequencingAssay
-    domain_of:
-    - SequencingAssay
-    range: EnumSequencingStrategy
-  library_strand:
-    name: library_strand
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/library_strand
-    description: The strandedness of the sequencing library.
-    title: Library Strand
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:library_strand
-    owner: SequencingAssay
-    domain_of:
-    - SequencingAssay
-    range: EnumLibraryStrand
-  library_prep:
-    name: library_prep
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/library_prep
-    description: The library preparation method used.
-    title: Library Prep
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:library_prep
-    owner: SequencingAssay
-    domain_of:
-    - SequencingAssay
-    range: EnumLibraryPrep
-  library_selection:
-    name: library_selection
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/library_selection
-    description: The library selection method used.
-    title: Library Selection
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:library_selection
-    owner: SequencingAssay
-    domain_of:
-    - SequencingAssay
-    range: EnumLibrarySelection
-  is_paired_end:
-    name: is_paired_end
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/is_paired_end
-    description: Whether the sequencing reads are paired-end.
-    title: Is Paired End
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:is_paired_end
-    owner: SequencingAssay
-    domain_of:
-    - SequencingAssay
-    range: boolean
-  platform:
-    name: platform
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/platform
-    description: The sequencing platform used.
-    title: Platform
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:platform
-    owner: SequencingAssay
-    domain_of:
-    - SequencingAssay
-    range: EnumSequencingPlatform
-  instrument_model:
-    name: instrument_model
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/instrument_model
-    description: The sequencing instrument model used.
-    title: Instrument Model
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:instrument_model
-    owner: SequencingAssay
-    domain_of:
-    - SequencingAssay
-    range: EnumSequencingInstrument
-  max_insert_size:
-    name: max_insert_size
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/max_insert_size
-    description: The maximum insert size, in base pairs.
-    title: Max Insert Size
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:max_insert_size
-    owner: WGSAssay
-    domain_of:
-    - WGSAssay
-    range: integer
-  mean_insert_size:
-    name: mean_insert_size
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/mean_insert_size
-    description: The mean insert size, in base pairs.
-    title: Mean Insert Size
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:mean_insert_size
-    owner: WGSAssay
-    domain_of:
-    - WGSAssay
-    range: float
-  mean_depth:
-    name: mean_depth
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/mean_depth
-    description: The mean sequencing depth of coverage.
-    title: Mean Depth
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:mean_depth
-    owner: WGSAssay
-    domain_of:
-    - WGSAssay
-    range: float
-  total_reads:
-    name: total_reads
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/total_reads
-    description: The total number of reads generated.
-    title: Total Reads
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:total_reads
-    owner: WGSAssay
-    domain_of:
-    - WGSAssay
-    range: integer
-  mean_read_length:
-    name: mean_read_length
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/mean_read_length
-    description: The mean read length, in base pairs.
-    title: Mean Read Length
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:mean_read_length
-    owner: WGSAssay
-    domain_of:
-    - WGSAssay
-    range: integer
-  target_capture_kit:
-    name: target_capture_kit
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/target_capture_kit
-    description: The target capture kit used, if any.
-    title: Target Capture Kit
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:target_capture_kit
-    owner: WXSAssay
-    domain_of:
-    - WXSAssay
-    range: string
-  read_pair_number:
-    name: read_pair_number
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/read_pair_number
-    description: The read pair number (1 or 2) for this read group, for paired-end
-      sequencing.
-    title: Read Pair Number
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:read_pair_number
-    owner: SequencingAssay
-    domain_of:
-    - SequencingAssay
-    range: integer
-  is_adapter_trimmed:
-    name: is_adapter_trimmed
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/is_adapter_trimmed
-    description: Whether adapter sequences were trimmed.
-    title: Is Adapter Trimmed
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:is_adapter_trimmed
-    owner: SequencingAssay
-    domain_of:
-    - SequencingAssay
-    range: boolean
-  adapter_sequencing:
-    name: adapter_sequencing
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/adapter_sequencing
-    description: The adapter sequence used, if known.
-    title: Adapter Sequence
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    slot_uri: kidsfirst:adapter_sequencing
-    owner: SequencingAssay
-    domain_of:
-    - SequencingAssay
     range: string
   study_id:
     name: study_id
@@ -29604,18 +29161,44 @@ slots:
     domain_of:
     - AccessPolicy
     range: EnumDataUseModifier
-  disease_limitation:
-    name: disease_limitation
-    definition_uri: https://includedcc.org/common-access-model/disease_limitation
+    multivalued: true
+  disease_limitation_source_code:
+    name: disease_limitation_source_code
+    definition_uri: https://includedcc.org/common-access-model/disease_limitation_source_code
     description: If the access is limited to a specific disease purpose, it is specified
-      here.
-    title: Data Use Disease Limitation
+      here. This is a short code that may be used.
+    title: Data Use Disease Limitation Source Code
     from_schema: https://includedcc.org/common-access-model
-    slot_uri: cam:disease_limitation
+    slot_uri: cam:disease_limitation_source_code
     owner: AccessPolicy
     domain_of:
     - AccessPolicy
     range: string
+  disease_limitation_source_text:
+    name: disease_limitation_source_text
+    definition_uri: https://includedcc.org/common-access-model/disease_limitation_source_text
+    description: If the access is limited to a specific disease purpose, it is specified
+      here. This is the original text description.
+    title: Data Use Disease Limitation Source Text
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:disease_limitation_source_text
+    owner: AccessPolicy
+    domain_of:
+    - AccessPolicy
+    range: string
+  disease_limitation_concept:
+    name: disease_limitation_concept
+    definition_uri: https://includedcc.org/common-access-model/disease_limitation_concept
+    description: If the access is limited to a specific disease purpose, it is specified
+      here. This is an assigned standardized term. It may be assigned secondhand and
+      therefore not be guaranteed computable with respect to the original limitations.
+    title: Data Use Disease Limitation
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:disease_limitation_concept
+    owner: AccessPolicy
+    domain_of:
+    - AccessPolicy
+    range: Concept
   access_description:
     name: access_description
     definition_uri: https://includedcc.org/common-access-model/access_description
@@ -29650,16 +29233,29 @@ slots:
     slot_uri: cam:subject_id
     owner: Assay
     domain_of:
-    - KFAliquot
     - Subject
     - Demographics
+    - Person
     - FamilyRelationship
     - FamilyMembership
     - SubjectAssertion
+    - Sample
     - Encounter
     - File
     - Assay
     range: Subject
+    multivalued: false
+  person_id:
+    name: person_id
+    definition_uri: https://includedcc.org/common-access-model/person_id
+    description: Global ID for the Person record
+    title: Person ID
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:person_id
+    owner: Person
+    domain_of:
+    - Person
+    range: Person
     multivalued: false
   assertion_id:
     name: assertion_id
@@ -30165,7 +29761,6 @@ slots:
     slot_uri: cam:vital_status
     owner: Demographics
     domain_of:
-    - KFSubjectAssertion
     - Demographics
     range: Concept
     any_of:
@@ -30195,7 +29790,6 @@ slots:
     slot_uri: cam:family_id
     owner: FamilyMembership
     domain_of:
-    - KFParticipant
     - Family
     - FamilyMembership
     range: Family
@@ -30391,7 +29985,7 @@ slots:
     - Synonym
     - DeprecatedConcept
     - ConceptRelationship
-    range: uriorcurie
+    range: Concept
   display:
     name: display
     definition_uri: https://includedcc.org/common-access-model/display
@@ -30928,6 +30522,19 @@ slots:
     - Assay
     - Dataset
     range: File
+  file_content_access_policy_id:
+    name: file_content_access_policy_id
+    definition_uri: https://includedcc.org/common-access-model/file_content_access_policy_id
+    description: The access policy that applies to the content of the file. This is
+      separate from the access policy that applies to the file metadata.
+    title: File Content Access Policy
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:file_content_access_policy_id
+    owner: File
+    domain_of:
+    - File
+    range: AccessPolicy
+    required: true
   filename:
     name: filename
     definition_uri: https://includedcc.org/common-access-model/filename
@@ -31144,6 +30751,319 @@ slots:
     domain_of:
     - Dataset
     range: string
+  reference_genome:
+    name: reference_genome
+    definition_uri: https://includedcc.org/common-access-model/reference_genome
+    description: The reference genome build this file is aligned to or was generated
+      against.
+    title: Reference Genome
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:reference_genome
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: EnumReferenceGenome
+  workflow_endpoint:
+    name: workflow_endpoint
+    definition_uri: https://includedcc.org/common-access-model/workflow_endpoint
+    description: The endpoint of the workflow that produced this file. (Kids First
+      Dataservice field - workflow_endpoint)
+    title: Workflow Endpoint
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:workflow_endpoint
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: string
+  workflow_type:
+    name: workflow_type
+    definition_uri: https://includedcc.org/common-access-model/workflow_type
+    description: 'The type of workflow that produced this file. (Kids First Dataservice
+      field: workflow_type)'
+    title: Workflow Type
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:workflow_type
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: string
+  workflow_tool:
+    name: workflow_tool
+    definition_uri: https://includedcc.org/common-access-model/workflow_tool
+    description: 'The tool used by the workflow that produced this file. (Kids First
+      Dataservice field: workflow_tool)'
+    title: Workflow Tool
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:workflow_tool
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: string
+  workflow_version:
+    name: workflow_version
+    definition_uri: https://includedcc.org/common-access-model/workflow_version
+    description: The version of the workflow tool used to produce this file.
+    title: Workflow Version
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:workflow_version
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: string
+  flow_cell:
+    name: flow_cell
+    definition_uri: https://includedcc.org/common-access-model/flow_cell
+    description: The flow cell identifier for this read group.
+    title: Flow Cell
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:flow_cell
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: string
+  lane_number:
+    name: lane_number
+    definition_uri: https://includedcc.org/common-access-model/lane_number
+    description: The lane number for this read group.
+    title: Lane Number
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:lane_number
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: integer
+  quality_scale:
+    name: quality_scale
+    definition_uri: https://includedcc.org/common-access-model/quality_scale
+    description: The quality score scale used for this read group.
+    title: Quality Scale
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:quality_scale
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: EnumReadGroupQualityScale
+  library_name:
+    name: library_name
+    definition_uri: https://includedcc.org/common-access-model/library_name
+    description: The name of the sequencing library.
+    title: Library Name
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:library_name
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: string
+  experiment_strategy:
+    name: experiment_strategy
+    definition_uri: https://includedcc.org/common-access-model/experiment_strategy
+    description: The sequencing strategy used.
+    title: Experiment Strategy
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:experiment_strategy
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: EnumSequencingStrategy
+  library_strand:
+    name: library_strand
+    definition_uri: https://includedcc.org/common-access-model/library_strand
+    description: The strandedness of the sequencing library.
+    title: Library Strand
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:library_strand
+    owner: TranscriptomicsAssay
+    domain_of:
+    - TranscriptomicsAssay
+    range: EnumLibraryStrand
+  library_selection:
+    name: library_selection
+    definition_uri: https://includedcc.org/common-access-model/library_selection
+    description: The library selection method used.
+    title: Library Selection
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:library_selection
+    owner: TranscriptomicsAssay
+    domain_of:
+    - TranscriptomicsAssay
+    range: EnumLibrarySelection
+  is_paired_end:
+    name: is_paired_end
+    definition_uri: https://includedcc.org/common-access-model/is_paired_end
+    description: Whether the sequencing reads are paired-end.
+    title: Is Paired End
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:is_paired_end
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: boolean
+  platform:
+    name: platform
+    definition_uri: https://includedcc.org/common-access-model/platform
+    description: The sequencing platform used.
+    title: Platform
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:platform
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: EnumSequencingPlatform
+  instrument_model:
+    name: instrument_model
+    definition_uri: https://includedcc.org/common-access-model/instrument_model
+    description: The sequencing instrument model used.
+    title: Instrument Model
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:instrument_model
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: EnumSequencingInstrument
+  max_insert_size:
+    name: max_insert_size
+    definition_uri: https://includedcc.org/common-access-model/max_insert_size
+    description: The maximum insert size, in base pairs.
+    title: Max Insert Size
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:max_insert_size
+    owner: GenomicsAssay
+    domain_of:
+    - GenomicsAssay
+    range: integer
+  mean_insert_size:
+    name: mean_insert_size
+    definition_uri: https://includedcc.org/common-access-model/mean_insert_size
+    description: The mean insert size, in base pairs.
+    title: Mean Insert Size
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:mean_insert_size
+    owner: GenomicsAssay
+    domain_of:
+    - GenomicsAssay
+    range: float
+  mean_depth:
+    name: mean_depth
+    definition_uri: https://includedcc.org/common-access-model/mean_depth
+    description: The mean sequencing depth of coverage.
+    title: Mean Depth
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:mean_depth
+    owner: GenomicsAssay
+    domain_of:
+    - GenomicsAssay
+    range: float
+  total_reads:
+    name: total_reads
+    definition_uri: https://includedcc.org/common-access-model/total_reads
+    description: The total number of reads generated.
+    title: Total Reads
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:total_reads
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: integer
+  mean_read_length:
+    name: mean_read_length
+    definition_uri: https://includedcc.org/common-access-model/mean_read_length
+    description: The mean read length, in base pairs.
+    title: Mean Read Length
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:mean_read_length
+    owner: GenomicsAssay
+    domain_of:
+    - GenomicsAssay
+    range: integer
+  target_capture_kit:
+    name: target_capture_kit
+    definition_uri: https://includedcc.org/common-access-model/target_capture_kit
+    description: The target capture kit used, if any.
+    title: Target Capture Kit
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:target_capture_kit
+    owner: GenomicsAssay
+    domain_of:
+    - GenomicsAssay
+    range: string
+  read_pair_number:
+    name: read_pair_number
+    definition_uri: https://includedcc.org/common-access-model/read_pair_number
+    description: The read pair number (1 or 2) for this read group, for paired-end
+      sequencing.
+    title: Read Pair Number
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:read_pair_number
+    range: integer
+  is_adapter_trimmed:
+    name: is_adapter_trimmed
+    definition_uri: https://includedcc.org/common-access-model/is_adapter_trimmed
+    description: Whether adapter sequences were trimmed.
+    title: Is Adapter Trimmed
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:is_adapter_trimmed
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: boolean
+  adapter_sequencing:
+    name: adapter_sequencing
+    definition_uri: https://includedcc.org/common-access-model/adapter_sequencing
+    description: The adapter sequence used, if known.
+    title: Adapter Sequence
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:adapter_sequencing
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: string
+  sequencing_mode:
+    name: sequencing_mode
+    definition_uri: https://includedcc.org/common-access-model/sequencing_mode
+    description: The sequencing library mode used, e.g., CCS or CLR.
+    title: Sequencing Mode
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:sequencing_mode
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: EnumSequencingMode
+  Record_access_policy_id:
+    name: Record_access_policy_id
+    definition_uri: https://includedcc.org/common-access-model/access_policy_id
+    description: Global identifier for the access policy that applies to this row
+      of data.
+    title: Access Policy ID
+    from_schema: https://includedcc.org/common-access-model
+    is_a: access_policy_id
+    domain: Record
+    slot_uri: cam:access_policy_id
+    alias: access_policy_id
+    owner: Record
+    domain_of:
+    - Record
+    is_usage_slot: true
+    usage_slot_name: access_policy_id
+    range: AccessPolicy
+    required: true
+  Record_study_id:
+    name: Record_study_id
+    definition_uri: https://includedcc.org/common-access-model/study_id
+    description: INCLUDE Global ID for the study
+    title: Study ID
+    from_schema: https://includedcc.org/common-access-model
+    is_a: study_id
+    domain: Record
+    slot_uri: cam:study_id
+    alias: study_id
+    owner: Record
+    domain_of:
+    - Record
+    is_usage_slot: true
+    usage_slot_name: study_id
+    range: Study
+    required: true
+    multivalued: false
   AccessPolicy_access_policy_id:
     name: AccessPolicy_access_policy_id
     definition_uri: https://includedcc.org/common-access-model/access_policy_id
@@ -31169,7 +31089,7 @@ slots:
     description: INCLUDE Global ID for the study
     title: Study ID
     from_schema: https://includedcc.org/common-access-model
-    is_a: study_id
+    is_a: Record_study_id
     domain: Study
     slot_uri: cam:study_id
     identifier: true
@@ -31188,7 +31108,7 @@ slots:
     description: INCLUDE Global ID for the study
     title: Study ID
     from_schema: https://includedcc.org/common-access-model
-    is_a: study_id
+    is_a: Record_study_id
     domain: StudyMetadata
     slot_uri: cam:study_id
     identifier: true
@@ -31257,7 +31177,7 @@ slots:
     - DOI
     is_usage_slot: true
     usage_slot_name: do_id
-    range: string
+    range: uri
     required: true
     multivalued: false
   Subject_subject_id:
@@ -31298,6 +31218,43 @@ slots:
     range: Subject
     required: true
     multivalued: false
+  Person_person_id:
+    name: Person_person_id
+    definition_uri: https://includedcc.org/common-access-model/person_id
+    description: Global ID for the Person record
+    title: Person ID
+    from_schema: https://includedcc.org/common-access-model
+    is_a: person_id
+    domain: Person
+    slot_uri: cam:person_id
+    identifier: true
+    alias: person_id
+    owner: Person
+    domain_of:
+    - Person
+    is_usage_slot: true
+    usage_slot_name: person_id
+    range: pnGlobalID
+    required: true
+    multivalued: false
+  Person_subject_id:
+    name: Person_subject_id
+    definition_uri: https://includedcc.org/common-access-model/subject_id
+    description: INCLUDE Global ID for the Subject
+    title: Study ID
+    from_schema: https://includedcc.org/common-access-model
+    is_a: subject_id
+    domain: Person
+    slot_uri: cam:subject_id
+    alias: subject_id
+    owner: Person
+    domain_of:
+    - Person
+    is_usage_slot: true
+    usage_slot_name: subject_id
+    range: Subject
+    required: true
+    multivalued: true
   Family_family_id:
     name: Family_family_id
     definition_uri: https://includedcc.org/common-access-model/family_id
@@ -31428,6 +31385,24 @@ slots:
     - range: obGlobalID
     - range: deGlobalID
     - range: msGlobalID
+  SubjectAssertion_subject_id:
+    name: SubjectAssertion_subject_id
+    definition_uri: https://includedcc.org/common-access-model/subject_id
+    description: INCLUDE Global ID for the Subject
+    title: Study ID
+    from_schema: https://includedcc.org/common-access-model
+    is_a: subject_id
+    domain: SubjectAssertion
+    slot_uri: cam:subject_id
+    alias: subject_id
+    owner: SubjectAssertion
+    domain_of:
+    - SubjectAssertion
+    is_usage_slot: true
+    usage_slot_name: subject_id
+    range: Subject
+    required: true
+    multivalued: false
   Concept_concept_curie:
     name: Concept_concept_curie
     definition_uri: https://includedcc.org/common-access-model/concept_curie
@@ -31492,6 +31467,24 @@ slots:
     usage_slot_name: sample_id
     range: bsGlobalID
     required: true
+  Sample_subject_id:
+    name: Sample_subject_id
+    definition_uri: https://includedcc.org/common-access-model/subject_id
+    description: INCLUDE Global ID for the Subject
+    title: Study ID
+    from_schema: https://includedcc.org/common-access-model
+    is_a: subject_id
+    domain: Sample
+    slot_uri: cam:subject_id
+    alias: subject_id
+    owner: Sample
+    domain_of:
+    - Sample
+    is_usage_slot: true
+    usage_slot_name: subject_id
+    range: Subject
+    required: true
+    multivalued: false
   Sample_biospecimen_collection_id:
     name: Sample_biospecimen_collection_id
     definition_uri: https://includedcc.org/common-access-model/biospecimen_collection_id
@@ -31544,6 +31537,23 @@ slots:
     usage_slot_name: aliquot_id
     range: string
     required: true
+  Aliquot_sample_id:
+    name: Aliquot_sample_id
+    definition_uri: https://includedcc.org/common-access-model/sample_id
+    description: The unique identifier for this Sample.
+    title: Sample ID
+    from_schema: https://includedcc.org/common-access-model
+    is_a: sample_id
+    domain: Aliquot
+    slot_uri: cam:sample_id
+    alias: sample_id
+    owner: Aliquot
+    domain_of:
+    - Aliquot
+    is_usage_slot: true
+    usage_slot_name: sample_id
+    range: Sample
+    required: true
   Encounter_encounter_id:
     name: Encounter_encounter_id
     definition_uri: https://includedcc.org/common-access-model/encounter_id
@@ -31562,6 +31572,24 @@ slots:
     usage_slot_name: encounter_id
     range: enGlobalID
     required: true
+  Encounter_subject_id:
+    name: Encounter_subject_id
+    definition_uri: https://includedcc.org/common-access-model/subject_id
+    description: INCLUDE Global ID for the Subject
+    title: Study ID
+    from_schema: https://includedcc.org/common-access-model
+    is_a: subject_id
+    domain: Encounter
+    slot_uri: cam:subject_id
+    alias: subject_id
+    owner: Encounter
+    domain_of:
+    - Encounter
+    is_usage_slot: true
+    usage_slot_name: subject_id
+    range: Subject
+    required: true
+    multivalued: false
   EncounterDefinition_encounter_definition_id:
     name: EncounterDefinition_encounter_definition_id
     definition_uri: https://includedcc.org/common-access-model/encounter_definition_id
@@ -31813,7 +31841,7 @@ classes:
     - do_id
     - Study_study_id
     - external_id
-    - access_policy_id
+    - Record_access_policy_id
     - version
     - domain
     - status
@@ -31834,11 +31862,10 @@ classes:
     - vital_status
     - age_at_first_engagement
     - external_id
-    - access_policy_id
-    - study_id
-    - family_id
-    - is_proband
+    - Record_access_policy_id
+    - Record_study_id
     - affected_status
+    - disease_related
     class_uri: kidsfirst:KFParticipant
   KFSubjectAssertion:
     name: KFSubjectAssertion
@@ -31849,7 +31876,7 @@ classes:
     is_a: SubjectAssertion
     slots:
     - SubjectAssertion_assertion_id
-    - subject_id
+    - SubjectAssertion_subject_id
     - encounter_id
     - asserter_type
     - assertion_source_type
@@ -31864,244 +31891,58 @@ classes:
     - value_unit
     - value_unit_source
     - external_id
-    - access_policy_id
-    - study_id
-    - source_text_tumor_location
-    - uberon_id_tumor_location
-    - spatial_descriptor
+    - Record_access_policy_id
+    - Record_study_id
+    - tumor_location
     - diagnosis_category
-    - disease_related
-    - vital_status
     class_uri: kidsfirst:KFSubjectAssertion
-  KFAliquot:
-    name: KFAliquot
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/KFAliquot
-    description: Information specific to KF aliquots
-    title: KF Aliquot
+  KFSample:
+    name: KFSample
+    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/KFSample
+    description: Information specific to KF samples.
+    title: KF Sample
     from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    is_a: Aliquot
+    is_a: Sample
     slots:
-    - Aliquot_aliquot_id
-    - sample_id
+    - Sample_sample_id
+    - Sample_biospecimen_collection_id
+    - parent_sample_id
+    - sample_type
+    - Sample_subject_id
+    - processing
     - availability_status
+    - storage_method
     - quantity_number
     - quantity_unit
-    - concentration_number
-    - concentration_unit
     - external_id
-    - access_policy_id
-    - study_id
+    - Record_access_policy_id
+    - Record_study_id
     - has_matched_normal_sample
-    - cell_entity
-    - external_aliquot_id
-    - sequencing_center_id
-    - subject_id
-    - external_sample_id
-    - source_text_tissue_type
-    - composition
-    - source_text_tumor_descriptor
-    - ncit_id_tissue_type
-    - ncit_id_anatomical_site
-    - uberon_id_anatomical_site
-    - spatial_descriptor
-    - shipment_origin
-    - shipment_date
+    - tissue_type
     - analyte_type
-    - specimen_status
-    class_uri: kidsfirst:KFAliquot
-  KFFile:
-    name: KFFile
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/KFFile
-    description: Information specific to KF Files.
-    title: KF File
+    - tumor_descriptor
+    class_uri: kidsfirst:KFSample
+  KFBiospecimenCollection:
+    name: KFBiospecimenCollection
+    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/KFBiospecimenCollection
+    description: Information specific to KF biospecimen collections.
+    title: KF Biospecimen Collection
     from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    is_a: File
+    is_a: BiospecimenCollection
     slots:
-    - File_file_id
-    - File_subject_id
-    - File_sample_id
-    - filename
-    - file_extension
-    - data_category
-    - data_type
-    - format
-    - size
-    - internal_uri
-    - release_uri
-    - drs_uri
-    - storage_class
-    - hash
-    - availability
+    - BiospecimenCollection_biospecimen_collection_id
+    - age_at_collection
+    - method
+    - site
+    - spatial_qualifier
+    - laterality
+    - encounter_id
     - external_id
-    - access_policy_id
-    - study_id
-    - is_harmonized
-    - file_version_descriptor
-    - acl
-    - authz
-    - controlled_access
-    class_uri: kidsfirst:KFFile
-  SequencingAssay:
-    name: SequencingAssay
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/SequencingAssay
-    description: A sequencing experiment performed on a Biospecimen.
-    title: Sequencing Experiment Assay
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    is_a: Assay
-    slots:
-    - Assay_assay_id
-    - Assay_subject_id
-    - Assay_sample_id
-    - Assay_file_id
-    - Assay_assay_type
-    - assay_source
-    - activity_definition_id
-    - external_id
-    - access_policy_id
-    - study_id
+    - Record_access_policy_id
+    - Record_study_id
     - sequencing_center_id
-    - library_name
-    - experiment_date
-    - experiment_strategy
-    - library_strand
-    - library_prep
-    - library_selection
-    - is_paired_end
-    - platform
-    - instrument_model
-    - read_pair_number
-    - is_adapter_trimmed
-    - adapter_sequencing
-    - quality_scale
-    - reference_genome
-    - workflow_type
-    - workflow_tool
-    - workflow_version
-    class_uri: kidsfirst:SequencingAssay
-  WGSAssay:
-    name: WGSAssay
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/WGSAssay
-    description: A whole genome sequencing experiment performed on a Biospecimen.
-    title: Whole Genome Sequencing Assay
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    is_a: SequencingAssay
-    slots:
-    - Assay_assay_id
-    - Assay_subject_id
-    - Assay_sample_id
-    - Assay_file_id
-    - Assay_assay_type
-    - assay_source
-    - activity_definition_id
-    - external_id
-    - access_policy_id
-    - study_id
-    - sequencing_center_id
-    - library_name
-    - experiment_date
-    - experiment_strategy
-    - library_strand
-    - library_prep
-    - library_selection
-    - is_paired_end
-    - platform
-    - instrument_model
-    - read_pair_number
-    - is_adapter_trimmed
-    - adapter_sequencing
-    - quality_scale
-    - reference_genome
-    - workflow_type
-    - workflow_tool
-    - workflow_version
-    - max_insert_size
-    - mean_insert_size
-    - mean_depth
-    - total_reads
-    - mean_read_length
-    class_uri: kidsfirst:WGSAssay
-  WXSAssay:
-    name: WXSAssay
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/WXSAssay
-    description: A whole exome sequencing experiment performed on a Biospecimen.
-    title: Whole Exome Sequencing Assay
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    is_a: WGSAssay
-    slots:
-    - Assay_assay_id
-    - Assay_subject_id
-    - Assay_sample_id
-    - Assay_file_id
-    - Assay_assay_type
-    - assay_source
-    - activity_definition_id
-    - external_id
-    - access_policy_id
-    - study_id
-    - sequencing_center_id
-    - library_name
-    - experiment_date
-    - experiment_strategy
-    - library_strand
-    - library_prep
-    - library_selection
-    - is_paired_end
-    - platform
-    - instrument_model
-    - read_pair_number
-    - is_adapter_trimmed
-    - adapter_sequencing
-    - quality_scale
-    - reference_genome
-    - workflow_type
-    - workflow_tool
-    - workflow_version
-    - max_insert_size
-    - mean_insert_size
-    - mean_depth
-    - total_reads
-    - mean_read_length
-    - target_capture_kit
-    class_uri: kidsfirst:WXSAssay
-  RNASeqAssay:
-    name: RNASeqAssay
-    definition_uri: https://w3id.org/carrollaboratory/kf-access-model/RNASeqAssay
-    description: An RNA sequencing experiment performed on a Biospecimen.
-    title: RNA Sequencing Assay
-    from_schema: https://w3id.org/carrollaboratory/kf-access-model
-    is_a: SequencingAssay
-    slots:
-    - Assay_assay_id
-    - Assay_subject_id
-    - Assay_sample_id
-    - Assay_file_id
-    - Assay_assay_type
-    - assay_source
-    - activity_definition_id
-    - external_id
-    - access_policy_id
-    - study_id
-    - sequencing_center_id
-    - library_name
-    - experiment_date
-    - experiment_strategy
-    - library_strand
-    - library_prep
-    - library_selection
-    - is_paired_end
-    - platform
-    - instrument_model
-    - read_pair_number
-    - is_adapter_trimmed
-    - adapter_sequencing
-    - quality_scale
-    - reference_genome
-    - workflow_type
-    - workflow_tool
-    - workflow_version
-    - flow_cell
-    - lane_number
-    class_uri: kidsfirst:RNASeqAssay
+    - shipment_origin
+    class_uri: kidsfirst:KFBiospecimenCollection
   Any:
     name: Any
     definition_uri: https://includedcc.org/common-access-model/Any
@@ -32118,8 +31959,15 @@ classes:
     abstract: true
     slots:
     - external_id
-    - access_policy_id
-    - study_id
+    - Record_access_policy_id
+    - Record_study_id
+    slot_usage:
+      access_policy_id:
+        name: access_policy_id
+        required: true
+      study_id:
+        name: study_id
+        required: true
     class_uri: cam:Record
   AccessPolicy:
     name: AccessPolicy
@@ -32132,7 +31980,9 @@ classes:
     - data_use_accession
     - data_use_permission
     - data_use_modifier
-    - disease_limitation
+    - disease_limitation_source_code
+    - disease_limitation_source_text
+    - disease_limitation_concept
     - access_description
     - website
     slot_usage:
@@ -32167,7 +32017,7 @@ classes:
     - do_id
     - Study_study_id
     - external_id
-    - access_policy_id
+    - Record_access_policy_id
     slot_usage:
       study_id:
         name: study_id
@@ -32184,7 +32034,7 @@ classes:
     mixins:
     - Record
     slots:
-    - StudyMetadata_study_id
+    - study_id
     - participant_lifespan_stage
     - selection_criteria
     - study_design
@@ -32194,8 +32044,9 @@ classes:
     - research_domain
     - expected_number_of_participants
     - actual_number_of_participants
+    - StudyMetadata_study_id
     - external_id
-    - access_policy_id
+    - Record_access_policy_id
     slot_usage:
       study_id:
         name: study_id
@@ -32222,8 +32073,8 @@ classes:
     - website
     - vbr_readme
     - external_id
-    - access_policy_id
-    - study_id
+    - Record_access_policy_id
+    - Record_study_id
     slot_usage:
       vbr_id:
         name: vbr_id
@@ -32243,13 +32094,13 @@ classes:
     - DOI_do_id
     - bibliographic_reference
     - external_id
-    - access_policy_id
-    - study_id
+    - Record_access_policy_id
+    - Record_study_id
     slot_usage:
       do_id:
         name: do_id
         identifier: true
-        range: string
+        range: uri
         required: true
     class_uri: cam:DOI
   Investigator:
@@ -32267,8 +32118,8 @@ classes:
     - investigator_title
     - email
     - external_id
-    - access_policy_id
-    - study_id
+    - Record_access_policy_id
+    - Record_study_id
     class_uri: cam:Investigator
   Publication:
     name: Publication
@@ -32282,8 +32133,8 @@ classes:
     - bibliographic_reference
     - website
     - external_id
-    - access_policy_id
-    - study_id
+    - Record_access_policy_id
+    - Record_study_id
     class_uri: cam:Publication
   Subject:
     name: Subject
@@ -32300,8 +32151,8 @@ classes:
     - subject_type
     - organism_type
     - external_id
-    - access_policy_id
-    - study_id
+    - Record_access_policy_id
+    - Record_study_id
     slot_usage:
       subject_id:
         name: subject_id
@@ -32326,14 +32177,40 @@ classes:
     - vital_status
     - age_at_first_engagement
     - external_id
-    - access_policy_id
-    - study_id
+    - Record_access_policy_id
+    - Record_study_id
     slot_usage:
       subject_id:
         name: subject_id
         identifier: true
         required: true
     class_uri: cam:Demographics
+  Person:
+    name: Person
+    definition_uri: https://includedcc.org/common-access-model/Person
+    description: Links Subjects across study contexts. All Subjects in a given person
+      record are known to be the same individual.
+    title: Person
+    from_schema: https://includedcc.org/common-access-model
+    mixins:
+    - Record
+    slots:
+    - Person_person_id
+    - Person_subject_id
+    - external_id
+    - Record_access_policy_id
+    - Record_study_id
+    slot_usage:
+      person_id:
+        name: person_id
+        identifier: true
+        range: pnGlobalID
+        required: true
+      subject_id:
+        name: subject_id
+        required: true
+        multivalued: true
+    class_uri: cam:Person
   Family:
     name: Family
     definition_uri: https://includedcc.org/common-access-model/Family
@@ -32350,8 +32227,8 @@ classes:
     - consanguinity
     - family_study_focus
     - external_id
-    - access_policy_id
-    - study_id
+    - Record_access_policy_id
+    - Record_study_id
     slot_usage:
       family_id:
         name: family_id
@@ -32374,8 +32251,8 @@ classes:
     - relation
     - FamilyRelationship_subject_id
     - external_id
-    - access_policy_id
-    - study_id
+    - Record_access_policy_id
+    - Record_study_id
     slot_usage:
       family_relationship_id:
         name: family_relationship_id
@@ -32401,8 +32278,8 @@ classes:
     - FamilyMembership_subject_id
     - family_role
     - external_id
-    - access_policy_id
-    - study_id
+    - Record_access_policy_id
+    - Record_study_id
     slot_usage:
       family_membership_id:
         name: family_membership_id
@@ -32427,7 +32304,7 @@ classes:
     - Record
     slots:
     - SubjectAssertion_assertion_id
-    - subject_id
+    - SubjectAssertion_subject_id
     - encounter_id
     - asserter_type
     - assertion_source_type
@@ -32442,8 +32319,8 @@ classes:
     - value_unit
     - value_unit_source
     - external_id
-    - access_policy_id
-    - study_id
+    - Record_access_policy_id
+    - Record_study_id
     slot_usage:
       assertion_id:
         name: assertion_id
@@ -32454,6 +32331,9 @@ classes:
         - range: obGlobalID
         - range: deGlobalID
         - range: msGlobalID
+      subject_id:
+        name: subject_id
+        required: true
     class_uri: cam:SubjectAssertion
   Concept:
     name: Concept
@@ -32550,19 +32430,23 @@ classes:
     - Sample_biospecimen_collection_id
     - parent_sample_id
     - sample_type
+    - Sample_subject_id
     - processing
     - availability_status
     - storage_method
     - quantity_number
     - quantity_unit
     - external_id
-    - access_policy_id
-    - study_id
+    - Record_access_policy_id
+    - Record_study_id
     slot_usage:
       sample_id:
         name: sample_id
         identifier: true
         range: bsGlobalID
+        required: true
+      subject_id:
+        name: subject_id
         required: true
       biospecimen_collection_id:
         name: biospecimen_collection_id
@@ -32585,8 +32469,8 @@ classes:
     - laterality
     - encounter_id
     - external_id
-    - access_policy_id
-    - study_id
+    - Record_access_policy_id
+    - Record_study_id
     slot_usage:
       biospecimen_collection_id:
         name: biospecimen_collection_id
@@ -32604,20 +32488,23 @@ classes:
     - Record
     slots:
     - Aliquot_aliquot_id
-    - sample_id
+    - Aliquot_sample_id
     - availability_status
     - quantity_number
     - quantity_unit
     - concentration_number
     - concentration_unit
     - external_id
-    - access_policy_id
-    - study_id
+    - Record_access_policy_id
+    - Record_study_id
     slot_usage:
       aliquot_id:
         name: aliquot_id
         identifier: true
         range: string
+        required: true
+      sample_id:
+        name: sample_id
         required: true
     class_uri: cam:Aliquot
   Encounter:
@@ -32631,17 +32518,20 @@ classes:
     - Record
     slots:
     - Encounter_encounter_id
-    - subject_id
+    - Encounter_subject_id
     - encounter_definition_id
     - age_at_event
     - external_id
-    - access_policy_id
-    - study_id
+    - Record_access_policy_id
+    - Record_study_id
     slot_usage:
       encounter_id:
         name: encounter_id
         identifier: true
         range: enGlobalID
+        required: true
+      subject_id:
+        name: subject_id
         required: true
     class_uri: cam:Encounter
   EncounterDefinition:
@@ -32661,8 +32551,8 @@ classes:
     - description
     - EncounterDefinition_activity_definition_id
     - external_id
-    - access_policy_id
-    - study_id
+    - Record_access_policy_id
+    - Record_study_id
     slot_usage:
       encounter_definition_id:
         name: encounter_definition_id
@@ -32687,8 +32577,8 @@ classes:
     - name
     - description
     - external_id
-    - access_policy_id
-    - study_id
+    - Record_access_policy_id
+    - Record_study_id
     slot_usage:
       activity_definition_id:
         name: activity_definition_id
@@ -32708,8 +32598,8 @@ classes:
     - File_file_id
     - File_subject_id
     - File_sample_id
+    - file_content_access_policy_id
     - filename
-    - format
     - file_extension
     - data_category
     - data_type
@@ -32722,8 +32612,8 @@ classes:
     - hash
     - availability
     - external_id
-    - access_policy_id
-    - study_id
+    - Record_access_policy_id
+    - Record_study_id
     slot_usage:
       file_id:
         name: file_id
@@ -32764,8 +32654,8 @@ classes:
     - assay_source
     - activity_definition_id
     - external_id
-    - access_policy_id
-    - study_id
+    - Record_access_policy_id
+    - Record_study_id
     slot_usage:
       assay_id:
         name: assay_id
@@ -32785,12 +32675,130 @@ classes:
         name: assay_type
         required: true
     class_uri: cam:Assay
+  SequencingAssay:
+    name: SequencingAssay
+    definition_uri: https://includedcc.org/common-access-model/SequencingAssay
+    description: A sequencing experiment performed on a Biospecimen.
+    title: Sequencing Experiment Assay
+    from_schema: https://includedcc.org/common-access-model
+    is_a: Assay
+    slots:
+    - Assay_assay_id
+    - Assay_subject_id
+    - Assay_sample_id
+    - Assay_file_id
+    - Assay_assay_type
+    - assay_source
+    - activity_definition_id
+    - external_id
+    - Record_access_policy_id
+    - Record_study_id
+    - library_name
+    - experiment_strategy
+    - is_paired_end
+    - platform
+    - instrument_model
+    - total_reads
+    - is_adapter_trimmed
+    - adapter_sequencing
+    - quality_scale
+    - reference_genome
+    - workflow_type
+    - workflow_tool
+    - workflow_version
+    - workflow_endpoint
+    - flow_cell
+    - lane_number
+    - sequencing_mode
+    class_uri: cam:SequencingAssay
+  GenomicsAssay:
+    name: GenomicsAssay
+    definition_uri: https://includedcc.org/common-access-model/GenomicsAssay
+    description: A whole genome or whole exome sequencing experiment performed on
+      a Biospecimen.
+    title: WGS/WXS Assay
+    from_schema: https://includedcc.org/common-access-model
+    is_a: SequencingAssay
+    slots:
+    - Assay_assay_id
+    - Assay_subject_id
+    - Assay_sample_id
+    - Assay_file_id
+    - Assay_assay_type
+    - assay_source
+    - activity_definition_id
+    - external_id
+    - Record_access_policy_id
+    - Record_study_id
+    - library_name
+    - experiment_strategy
+    - is_paired_end
+    - platform
+    - instrument_model
+    - total_reads
+    - is_adapter_trimmed
+    - adapter_sequencing
+    - quality_scale
+    - reference_genome
+    - workflow_type
+    - workflow_tool
+    - workflow_version
+    - workflow_endpoint
+    - flow_cell
+    - lane_number
+    - sequencing_mode
+    - max_insert_size
+    - mean_insert_size
+    - mean_depth
+    - mean_read_length
+    - target_capture_kit
+    class_uri: cam:GenomicsAssay
+  TranscriptomicsAssay:
+    name: TranscriptomicsAssay
+    definition_uri: https://includedcc.org/common-access-model/TranscriptomicsAssay
+    description: An RNA sequencing experiment performed on a Biospecimen.
+    title: RNA Sequencing Assay
+    from_schema: https://includedcc.org/common-access-model
+    is_a: SequencingAssay
+    slots:
+    - Assay_assay_id
+    - Assay_subject_id
+    - Assay_sample_id
+    - Assay_file_id
+    - Assay_assay_type
+    - assay_source
+    - activity_definition_id
+    - external_id
+    - Record_access_policy_id
+    - Record_study_id
+    - library_name
+    - experiment_strategy
+    - is_paired_end
+    - platform
+    - instrument_model
+    - total_reads
+    - is_adapter_trimmed
+    - adapter_sequencing
+    - quality_scale
+    - reference_genome
+    - workflow_type
+    - workflow_tool
+    - workflow_version
+    - workflow_endpoint
+    - flow_cell
+    - lane_number
+    - sequencing_mode
+    - library_strand
+    - library_selection
+    class_uri: cam:TranscriptomicsAssay
   Dataset:
     name: Dataset
     definition_uri: https://includedcc.org/common-access-model/Dataset
     description: Set of files grouped together for release.
     title: Dataset
     from_schema: https://includedcc.org/common-access-model
+    mixins:
+    - Record
     slots:
     - Dataset_dataset_id
     - name
@@ -32800,6 +32808,9 @@ classes:
     - publication
     - data_collection_start
     - data_collection_end
+    - external_id
+    - Record_access_policy_id
+    - Record_study_id
     slot_usage:
       dataset_id:
         name: dataset_id
@@ -32813,7 +32824,7 @@ classes:
     class_uri: cam:Dataset
 metamodel_version: 1.11.0
 source_file: kf_access_model.yaml
-source_file_date: '2026-10-05T14:41:02'
-source_file_size: 17344
-generation_date: '2026-10-05T14:41:09'
+source_file_date: '2026-12-10T15:29:58'
+source_file_size: 6650
+generation_date: '2026-12-10T15:30:07'
 

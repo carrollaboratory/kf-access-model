@@ -528,11 +528,6 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="../KFAliquot/">KFAliquot</a></td>
-<td>Information specific to KF aliquots</td>
-<td>no</td>
-</tr>
-<tr>
 <td><a href="../Subject/">Subject</a></td>
 <td>This entity is the subject about which data or references are recorded</td>
 <td>yes</td>
@@ -540,6 +535,11 @@
 <tr>
 <td><a href="../Demographics/">Demographics</a></td>
 <td>Basic participant demographics summary</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="../Person/">Person</a></td>
+<td>Links Subjects across study contexts</td>
 <td>yes</td>
 </tr>
 <tr>
@@ -555,12 +555,17 @@
 <tr>
 <td><a href="../SubjectAssertion/">SubjectAssertion</a></td>
 <td>Assertion about a particular Subject</td>
-<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="../Sample/">Sample</a></td>
+<td>A functionally equivalent specimen taken from a participant or processed from...</td>
+<td>yes</td>
 </tr>
 <tr>
 <td><a href="../Encounter/">Encounter</a></td>
 <td>An event at which data was collected about a participant, an intervention was...</td>
-<td>no</td>
+<td>yes</td>
 </tr>
 <tr>
 <td><a href="../File/">File</a></td>
@@ -583,8 +588,8 @@
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../KFFile/">KFFile</a></td>
-<td>Information specific to KF Files</td>
+<td><a href="../KFSample/">KFSample</a></td>
+<td>Information specific to KF samples</td>
 <td>no</td>
 </tr>
 <tr>
@@ -593,17 +598,12 @@
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../WGSAssay/">WGSAssay</a></td>
-<td>A whole genome sequencing experiment performed on a Biospecimen</td>
+<td><a href="../GenomicsAssay/">GenomicsAssay</a></td>
+<td>A whole genome or whole exome sequencing experiment performed on a Biospecime...</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../WXSAssay/">WXSAssay</a></td>
-<td>A whole exome sequencing experiment performed on a Biospecimen</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../RNASeqAssay/">RNASeqAssay</a></td>
+<td><a href="../TranscriptomicsAssay/">TranscriptomicsAssay</a></td>
 <td>An RNA sequencing experiment performed on a Biospecimen</td>
 <td>no</td>
 </tr>
@@ -625,7 +625,7 @@
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../KFAliquot/">KFAliquot</a>, <a href="../Subject/">Subject</a>, <a href="../Demographics/">Demographics</a>, <a href="../FamilyRelationship/">FamilyRelationship</a>, <a href="../FamilyMembership/">FamilyMembership</a>, <a href="../SubjectAssertion/">SubjectAssertion</a>, <a href="../Encounter/">Encounter</a>, <a href="../File/">File</a>, <a href="../Assay/">Assay</a></td>
+<td><a href="../Subject/">Subject</a>, <a href="../Demographics/">Demographics</a>, <a href="../Person/">Person</a>, <a href="../FamilyRelationship/">FamilyRelationship</a>, <a href="../FamilyMembership/">FamilyMembership</a>, <a href="../SubjectAssertion/">SubjectAssertion</a>, <a href="../Sample/">Sample</a>, <a href="../Encounter/">Encounter</a>, <a href="../File/">File</a>, <a href="../Assay/">Assay</a></td>
 </tr>
 </tbody>
 </table>
@@ -676,12 +676,13 @@
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/carrollaboratory/kf-access-model</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">domain_of</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">KFAliquot</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Subject</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Demographics</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Person</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FamilyRelationship</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FamilyMembership</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SubjectAssertion</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sample</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Encounter</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">File</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Assay</span>

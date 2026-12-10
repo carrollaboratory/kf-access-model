@@ -392,6 +392,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#enumeration-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enumeration Source
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#permissible-values" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -474,9 +485,14 @@
 
 
 <h1 id="enum-read-group-quality-scale-enumreadgroupqualityscale">Enum: Read Group Quality Scale (EnumReadGroupQualityScale)</h1>
-<p><em>Quality score scales, from kf_lib_data_ingest.common.constants.READ_GROUP.QUALITY_SCALE.</em></p>
+<p><em>Quality score encoding used in FASTQ files, from the LinkML valuesets SequenceQualityEncoding.</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/carrollaboratory/kf-access-model/EnumReadGroupQualityScale">kidsfirst:EnumReadGroupQualityScale</a></p>
+<h2 id="enumeration-source">Enumeration Source</h2>
+<p><strong>Reachable From:</strong>
+- <strong>Source:</strong> NONE
+- <strong>Nodes:</strong> SequenceQualityEncoding
+- <strong>Via:</strong> rdfs:subClassOf</p>
 <h2 id="permissible-values">Permissible Values</h2>
 <table>
 <thead>
@@ -489,34 +505,34 @@
 </thead>
 <tbody>
 <tr>
-<td>illumina13</td>
-<td>None</td>
-<td></td>
-<td>Title: Illumina13<br></td>
+<td>valuesets:SequenceQualityEncoding#ILLUMINA_1_3</td>
+<td>valuesets:SequenceQualityEncoding#ILLUMINA_1_3</td>
+<td>Illumina 1</td>
+<td>Title: ILLUMINA_1_3<br></td>
 </tr>
 <tr>
-<td>illumina15</td>
-<td>None</td>
-<td></td>
-<td>Title: Illumina15<br></td>
+<td>valuesets:SequenceQualityEncoding#ILLUMINA_1_5</td>
+<td>valuesets:SequenceQualityEncoding#ILLUMINA_1_5</td>
+<td>Illumina 1</td>
+<td>Title: ILLUMINA_1_5<br></td>
 </tr>
 <tr>
-<td>illumina18</td>
-<td>None</td>
-<td></td>
-<td>Title: Illumina18<br></td>
+<td>valuesets:SequenceQualityEncoding#ILLUMINA_1_8</td>
+<td>valuesets:SequenceQualityEncoding#ILLUMINA_1_8</td>
+<td>Illumina 1</td>
+<td>Title: ILLUMINA_1_8<br></td>
 </tr>
 <tr>
-<td>sanger</td>
-<td>None</td>
-<td></td>
-<td>Title: Sanger<br></td>
+<td>SANGER</td>
+<td>valuesets:SequenceQualityEncoding#SANGER</td>
+<td>Sanger/Phred+33 (PHRED scores, ASCII offset 33)</td>
+<td>Title: SANGER<br></td>
 </tr>
 <tr>
-<td>solexa</td>
-<td>None</td>
-<td></td>
-<td>Title: Solexa<br></td>
+<td>SOLEXA</td>
+<td>valuesets:SequenceQualityEncoding#SOLEXA</td>
+<td>Solexa+64 (Solexa scores, ASCII offset 64)</td>
+<td>Title: SOLEXA<br></td>
 </tr>
 </tbody>
 </table>
@@ -543,26 +559,45 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EnumReadGroupQualityScale</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Quality score scales, from kf_lib_data_ingest.common.constants.READ_GROUP.QUALITY_SCALE.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Quality score encoding used in FASTQ files, from the LinkML valuesets</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">SequenceQualityEncoding.</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Read Group Quality Scale</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/carrollaboratory/kf-access-model</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">permissible_values</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">illumina13</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">illumina13</span>
-<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Illumina13</span>
-<span class="w">  </span><span class="nt">illumina15</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">illumina15</span>
-<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Illumina15</span>
-<span class="w">  </span><span class="nt">illumina18</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">illumina18</span>
-<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Illumina18</span>
-<span class="w">  </span><span class="nt">sanger</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sanger</span>
-<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sanger</span>
-<span class="w">  </span><span class="nt">solexa</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">solexa</span>
-<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Solexa</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">valuesets:SequenceQualityEncoding#ILLUMINA_1_3</span><span class="p p-Indicator">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">valuesets:SequenceQualityEncoding#ILLUMINA_1_3</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Illumina 1.3+ (PHRED+64, ASCII offset 64)</span>
+<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">valuesets:SequenceQualityEncoding#ILLUMINA_1_3</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ILLUMINA_1_3</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">valuesets:SequenceQualityEncoding#ILLUMINA_1_5</span><span class="p p-Indicator">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">valuesets:SequenceQualityEncoding#ILLUMINA_1_5</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Illumina 1.5+ (PHRED+64, special handling for 0-2)</span>
+<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">valuesets:SequenceQualityEncoding#ILLUMINA_1_5</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ILLUMINA_1_5</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">valuesets:SequenceQualityEncoding#ILLUMINA_1_8</span><span class="p p-Indicator">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">valuesets:SequenceQualityEncoding#ILLUMINA_1_8</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Illumina 1.8+ (PHRED+33, modern standard)</span>
+<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">valuesets:SequenceQualityEncoding#ILLUMINA_1_8</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ILLUMINA_1_8</span>
+<span class="w">  </span><span class="nt">SANGER</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SANGER</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sanger/Phred+33 (PHRED scores, ASCII offset 33)</span>
+<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">valuesets:SequenceQualityEncoding#SANGER</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SANGER</span>
+<span class="w">  </span><span class="nt">SOLEXA</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SOLEXA</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Solexa+64 (Solexa scores, ASCII offset 64)</span>
+<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">valuesets:SequenceQualityEncoding#SOLEXA</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SOLEXA</span>
+<span class="nt">reachable_from</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">source_ontology</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">linkml:valuesets</span>
+<span class="w">  </span><span class="nt">source_nodes</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SequenceQualityEncoding</span>
+<span class="w">  </span><span class="nt">relationship_types</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rdfs:subClassOf</span>
+<span class="w">  </span><span class="nt">is_direct</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">include_self</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 </code></pre></div>
 </details>
 </div>

@@ -575,7 +575,8 @@
 
 <h1 id="kf-access-model">kf-access-model</h1>
 <p>Internal Access model for the Kids First Data Resource Center.</p>
-<p>This schema creates a base access model for the Kids First program, attempting to combine both the common-access-model and the KF Dataservice.</p>
+<p>This schema creates a base access model for the Kids First program,
+attempting to combine both the common-access-model and the KF Dataservice.</p>
 <p>URI: <a href="https://w3id.org/carrollaboratory/kf-access-model">https://w3id.org/carrollaboratory/kf-access-model</a></p>
 <p>Name: kf-access-model</p>
 <h2 id="classes">Classes</h2>
@@ -600,10 +601,6 @@
 <td>A specific tube or amount of a biospecimen associated with a Sample</td>
 </tr>
 <tr>
-<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="KFAliquot/">KFAliquot</a></td>
-<td>Information specific to KF aliquots</td>
-</tr>
-<tr>
 <td><a href="Any/">Any</a></td>
 <td></td>
 </tr>
@@ -616,20 +613,20 @@
 <td>A sequencing experiment performed on a Biospecimen</td>
 </tr>
 <tr>
-<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="RNASeqAssay/">RNASeqAssay</a></td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="GenomicsAssay/">GenomicsAssay</a></td>
+<td>A whole genome or whole exome sequencing experiment performed on a Biospecime...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="TranscriptomicsAssay/">TranscriptomicsAssay</a></td>
 <td>An RNA sequencing experiment performed on a Biospecimen</td>
-</tr>
-<tr>
-<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="WGSAssay/">WGSAssay</a></td>
-<td>A whole genome sequencing experiment performed on a Biospecimen</td>
-</tr>
-<tr>
-<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="WXSAssay/">WXSAssay</a></td>
-<td>A whole exome sequencing experiment performed on a Biospecimen</td>
 </tr>
 <tr>
 <td><a href="BiospecimenCollection/">BiospecimenCollection</a></td>
 <td>A biospecimen collection event which yields one or more Samples</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="KFBiospecimenCollection/">KFBiospecimenCollection</a></td>
+<td>Information specific to KF biospecimen collections</td>
 </tr>
 <tr>
 <td><a href="Concept/">Concept</a></td>
@@ -684,16 +681,16 @@
 <td>File</td>
 </tr>
 <tr>
-<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="KFFile/">KFFile</a></td>
-<td>Information specific to KF Files</td>
-</tr>
-<tr>
 <td><a href="HashDigest/">HashDigest</a></td>
 <td>Type and value of a file content hash</td>
 </tr>
 <tr>
 <td><a href="Investigator/">Investigator</a></td>
 <td>An individual who made contributions to the collection, analysis, or sharing ...</td>
+</tr>
+<tr>
+<td><a href="Person/">Person</a></td>
+<td>Links Subjects across study contexts</td>
 </tr>
 <tr>
 <td><a href="Publication/">Publication</a></td>
@@ -706,6 +703,10 @@
 <tr>
 <td><a href="Sample/">Sample</a></td>
 <td>A functionally equivalent specimen taken from a participant or processed from...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="KFSample/">KFSample</a></td>
+<td>Information specific to KF samples</td>
 </tr>
 <tr>
 <td><a href="Study/">Study</a></td>
@@ -765,10 +766,6 @@
 <tr>
 <td><a href="acknowledgments/">acknowledgments</a></td>
 <td>Funding statement and acknowledgments for this study</td>
-</tr>
-<tr>
-<td><a href="acl/">acl</a></td>
-<td>Deprecated access control list for this file</td>
 </tr>
 <tr>
 <td><a href="activity_definition_id/">activity_definition_id</a></td>
@@ -843,10 +840,6 @@
 <td>The source of this assertion from the original data</td>
 </tr>
 <tr>
-<td><a href="authz/">authz</a></td>
-<td>The access control identifiers (eg, dbGaP phs accessions) that gate access to...</td>
-</tr>
-<tr>
 <td><a href="availability/">availability</a></td>
 <td>Is or was this file available to users?</td>
 </tr>
@@ -873,10 +866,6 @@
 <tr>
 <td><a href="clinical_data_source_type/">clinical_data_source_type</a></td>
 <td>Source(s) of data collected from study participants</td>
-</tr>
-<tr>
-<td><a href="composition/">composition</a></td>
-<td>The material composition of the specimen</td>
 </tr>
 <tr>
 <td><a href="concentration_number/">concentration_number</a></td>
@@ -909,10 +898,6 @@
 <tr>
 <td><a href="consanguinity/">consanguinity</a></td>
 <td>Is there known or suspected consanguinity in this study family?</td>
-</tr>
-<tr>
-<td><a href="consent_type/">consent_type</a></td>
-<td>The Data Use Ontology-style consent short name for this specimen</td>
 </tr>
 <tr>
 <td><a href="contact/">contact</a></td>
@@ -975,7 +960,15 @@
 <td>The broad category of this diagnosis</td>
 </tr>
 <tr>
-<td><a href="disease_limitation/">disease_limitation</a></td>
+<td><a href="disease_limitation_concept/">disease_limitation_concept</a></td>
+<td>If the access is limited to a specific disease purpose, it is specified here</td>
+</tr>
+<tr>
+<td><a href="disease_limitation_source_code/">disease_limitation_source_code</a></td>
+<td>If the access is limited to a specific disease purpose, it is specified here</td>
+</tr>
+<tr>
+<td><a href="disease_limitation_source_text/">disease_limitation_source_text</a></td>
 <td>If the access is limited to a specific disease purpose, it is specified here</td>
 </tr>
 <tr>
@@ -1021,10 +1014,6 @@
 <tr>
 <td><a href="expected_number_of_participants/">expected_number_of_participants</a></td>
 <td>Total expected number of participants to be recruited</td>
-</tr>
-<tr>
-<td><a href="experiment_date/">experiment_date</a></td>
-<td>The date the sequencing experiment was performed</td>
 </tr>
 <tr>
 <td><a href="experiment_strategy/">experiment_strategy</a></td>
@@ -1077,6 +1066,10 @@
 <tr>
 <td><a href="fhir_system/">fhir_system</a></td>
 <td>System used within FHIR valuesets and codings</td>
+</tr>
+<tr>
+<td><a href="file_content_access_policy_id/">file_content_access_policy_id</a></td>
+<td>The access policy that applies to the content of the file</td>
 </tr>
 <tr>
 <td><a href="file_extension/">file_extension</a></td>
@@ -1171,10 +1164,6 @@
 <td>The name of the sequencing library</td>
 </tr>
 <tr>
-<td><a href="library_prep/">library_prep</a></td>
-<td>The library preparation method used</td>
-</tr>
-<tr>
 <td><a href="library_selection/">library_selection</a></td>
 <td>The library selection method used</td>
 </tr>
@@ -1229,6 +1218,10 @@
 <tr>
 <td><a href="participant_lifespan_stage/">participant_lifespan_stage</a></td>
 <td>Focus age group(s) of the study population</td>
+</tr>
+<tr>
+<td><a href="person_id/">person_id</a></td>
+<td>Global ID for the Person record</td>
 </tr>
 <tr>
 <td><a href="platform/">platform</a></td>
@@ -1311,12 +1304,12 @@
 <td>The sequencing center associated with this record</td>
 </tr>
 <tr>
-<td><a href="sex/">sex</a></td>
-<td>Sex of Participant</td>
+<td><a href="sequencing_mode/">sequencing_mode</a></td>
+<td>The sequencing library mode used, e</td>
 </tr>
 <tr>
-<td><a href="shipment_date/">shipment_date</a></td>
-<td>The date the specimen was shipped</td>
+<td><a href="sex/">sex</a></td>
+<td>Sex of Participant</td>
 </tr>
 <tr>
 <td><a href="shipment_origin/">shipment_origin</a></td>
@@ -1329,22 +1322,6 @@
 <tr>
 <td><a href="size/">size</a></td>
 <td>Size of the file, in Bytes</td>
-</tr>
-<tr>
-<td><a href="source_text_anatomical_site/">source_text_anatomical_site</a></td>
-<td>The anatomical site of collection, as reported by the source study</td>
-</tr>
-<tr>
-<td><a href="source_text_tissue_type/">source_text_tissue_type</a></td>
-<td>The tissue type as reported by the source study</td>
-</tr>
-<tr>
-<td><a href="source_text_tumor_descriptor/">source_text_tumor_descriptor</a></td>
-<td>The tumor descriptor (eg, Primary, Metastatic) as reported by the source stud...</td>
-</tr>
-<tr>
-<td><a href="source_text_tumor_location/">source_text_tumor_location</a></td>
-<td>The tumor location as reported by the source study</td>
 </tr>
 <tr>
 <td><a href="spatial_descriptor/">spatial_descriptor</a></td>
@@ -1411,20 +1388,24 @@
 <td>The concept to which this term relates</td>
 </tr>
 <tr>
+<td><a href="tissue_type/">tissue_type</a></td>
+<td>The type of tissue represented in the specimen</td>
+</tr>
+<tr>
 <td><a href="total_reads/">total_reads</a></td>
 <td>The total number of reads generated</td>
 </tr>
 <tr>
+<td><a href="tumor_descriptor/">tumor_descriptor</a></td>
+<td>The tumor descriptor (eg, Primary, Metastatic) as reported by the source stud...</td>
+</tr>
+<tr>
+<td><a href="tumor_location/">tumor_location</a></td>
+<td>The tumor location in UBERON as reported by the source study</td>
+</tr>
+<tr>
 <td><a href="uberon_id_anatomical_site/">uberon_id_anatomical_site</a></td>
 <td>The UBERON ontology term for the anatomical site</td>
-</tr>
-<tr>
-<td><a href="uberon_id_tumor_location/">uberon_id_tumor_location</a></td>
-<td>The UBERON ontology term for the tumor location</td>
-</tr>
-<tr>
-<td><a href="urls/">urls</a></td>
-<td>The location(s) of this file</td>
 </tr>
 <tr>
 <td><a href="value_concept/">value_concept</a></td>
@@ -1483,6 +1464,10 @@
 <td>Website with more information about this entity</td>
 </tr>
 <tr>
+<td><a href="workflow_endpoint/">workflow_endpoint</a></td>
+<td>The endpoint of the workflow that produced this file</td>
+</tr>
+<tr>
 <td><a href="workflow_tool/">workflow_tool</a></td>
 <td>The tool used by the workflow that produced this file</td>
 </tr>
@@ -1506,10 +1491,6 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="EnumAnalyte/">EnumAnalyte</a></td>
-<td>Types of analyte extracted from a specimen, from kf_lib_data_ingest</td>
-</tr>
-<tr>
 <td><a href="EnumAssayType/">EnumAssayType</a></td>
 <td>Type of assays performed</td>
 </tr>
@@ -1520,14 +1501,6 @@
 <tr>
 <td><a href="EnumAvailabilityStatus/">EnumAvailabilityStatus</a></td>
 <td>Is this item available for use?</td>
-</tr>
-<tr>
-<td><a href="EnumCellEntity/">EnumCellEntity</a></td>
-<td>The type of cell entity present in the sample</td>
-</tr>
-<tr>
-<td><a href="EnumConsentType/">EnumConsentType</a></td>
-<td>Data Use Ontology-style consent short names used by Kids First, from kf_lib_d...</td>
 </tr>
 <tr>
 <td><a href="EnumDataCategory/">EnumDataCategory</a></td>
@@ -1578,24 +1551,16 @@
 <td>Laterality information for the site</td>
 </tr>
 <tr>
-<td><a href="EnumLibraryPrep/">EnumLibraryPrep</a></td>
-<td>Sequencing library preparation methods, from kf_lib_data_ingest</td>
-</tr>
-<tr>
 <td><a href="EnumLibrarySelection/">EnumLibrarySelection</a></td>
-<td>Sequencing library selection methods, from kf_lib_data_ingest</td>
+<td></td>
 </tr>
 <tr>
 <td><a href="EnumLibraryStrand/">EnumLibraryStrand</a></td>
-<td>Sequencing library strandedness, from kf_lib_data_ingest</td>
+<td>Sequencing library strandedness, indicating whether the library is single-str...</td>
 </tr>
 <tr>
 <td><a href="EnumOrganism/">EnumOrganism</a></td>
 <td>Common Organism types</td>
-</tr>
-<tr>
-<td><a href="EnumOutcomeDiseaseRelated/">EnumOutcomeDiseaseRelated</a></td>
-<td>Whether an Outcome is related to the disease(s) under study, from kf_lib_data...</td>
 </tr>
 <tr>
 <td><a href="EnumParticipantLifespanStage/">EnumParticipantLifespanStage</a></td>
@@ -1615,11 +1580,11 @@
 </tr>
 <tr>
 <td><a href="EnumReadGroupQualityScale/">EnumReadGroupQualityScale</a></td>
-<td>Quality score scales, from kf_lib_data_ingest</td>
+<td>Quality score encoding used in FASTQ files, from the LinkML valuesets Sequenc...</td>
 </tr>
 <tr>
 <td><a href="EnumReferenceGenome/">EnumReferenceGenome</a></td>
-<td>Reference genome builds, from kf_lib_data_ingest</td>
+<td></td>
 </tr>
 <tr>
 <td><a href="EnumResearchDomain/">EnumResearchDomain</a></td>
@@ -1635,15 +1600,19 @@
 </tr>
 <tr>
 <td><a href="EnumSequencingInstrument/">EnumSequencingInstrument</a></td>
-<td>Sequencing instrument models, from kf_lib_data_ingest</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="EnumSequencingMode/">EnumSequencingMode</a></td>
+<td></td>
 </tr>
 <tr>
 <td><a href="EnumSequencingPlatform/">EnumSequencingPlatform</a></td>
-<td>Sequencing platforms, from kf_lib_data_ingest</td>
+<td></td>
 </tr>
 <tr>
 <td><a href="EnumSequencingStrategy/">EnumSequencingStrategy</a></td>
-<td>Sequencing strategies, from kf_lib_data_ingest</td>
+<td></td>
 </tr>
 <tr>
 <td><a href="EnumSex/">EnumSex</a></td>
@@ -1656,10 +1625,6 @@
 <tr>
 <td><a href="EnumSpatialQualifiers/">EnumSpatialQualifiers</a></td>
 <td>Any spatial/location qualifiers</td>
-</tr>
-<tr>
-<td><a href="EnumSpecimenComposition/">EnumSpecimenComposition</a></td>
-<td>Material composition of a specimen, from kf_lib_data_ingest</td>
 </tr>
 <tr>
 <td><a href="EnumStudyDesign/">EnumStudyDesign</a></td>
@@ -1803,6 +1768,10 @@
 <tr>
 <td><a href="PdGlobalID/">PdGlobalID</a></td>
 <td>Dewrangle __ global ID</td>
+</tr>
+<tr>
+<td><a href="PnGlobalID/">PnGlobalID</a></td>
+<td>Dewrangle p n global ID</td>
 </tr>
 <tr>
 <td><a href="PtGlobalID/">PtGlobalID</a></td>

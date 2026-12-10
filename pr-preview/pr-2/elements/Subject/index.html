@@ -313,7 +313,7 @@
 
 
 
-        Subject --&gt; "0..1" AccessPolicy : access_policy_id
+        Subject --&gt; "1" AccessPolicy : access_policy_id
         click AccessPolicy href "../AccessPolicy/"
 
 
@@ -328,7 +328,7 @@
 
 
 
-        Subject --&gt; "0..1" Study : study_id
+        Subject --&gt; "1" Study : study_id
         click Study href "../Study/"
 
 
@@ -388,13 +388,13 @@
 </tr>
 <tr>
 <td><a href="../access_policy_id/">access_policy_id</a></td>
-<td>0..1 <br/> <a href="../AccessPolicy/">AccessPolicy</a></td>
+<td>1 <br/> <a href="../AccessPolicy/">AccessPolicy</a></td>
 <td>Global identifier for the access policy that applies to this row of data</td>
 <td><a href="../Record/">Record</a></td>
 </tr>
 <tr>
 <td><a href="../study_id/">study_id</a></td>
-<td>0..1 <br/> <a href="../Study/">Study</a></td>
+<td>1 <br/> <a href="../Study/">Study</a></td>
 <td>INCLUDE Global ID for the study</td>
 <td><a href="../Record/">Record</a></td>
 </tr>
@@ -424,43 +424,19 @@
 <td><a href="./">Subject</a></td>
 </tr>
 <tr>
-<td><a href="../KFAliquot/">KFAliquot</a></td>
-<td><a href="../subject_id/">subject_id</a></td>
-<td>range</td>
-<td><a href="./">Subject</a></td>
-</tr>
-<tr>
-<td><a href="../KFFile/">KFFile</a></td>
-<td><a href="../subject_id/">subject_id</a></td>
-<td>range</td>
-<td><a href="./">Subject</a></td>
-</tr>
-<tr>
-<td><a href="../SequencingAssay/">SequencingAssay</a></td>
-<td><a href="../subject_id/">subject_id</a></td>
-<td>range</td>
-<td><a href="./">Subject</a></td>
-</tr>
-<tr>
-<td><a href="../WGSAssay/">WGSAssay</a></td>
-<td><a href="../subject_id/">subject_id</a></td>
-<td>range</td>
-<td><a href="./">Subject</a></td>
-</tr>
-<tr>
-<td><a href="../WXSAssay/">WXSAssay</a></td>
-<td><a href="../subject_id/">subject_id</a></td>
-<td>range</td>
-<td><a href="./">Subject</a></td>
-</tr>
-<tr>
-<td><a href="../RNASeqAssay/">RNASeqAssay</a></td>
+<td><a href="../KFSample/">KFSample</a></td>
 <td><a href="../subject_id/">subject_id</a></td>
 <td>range</td>
 <td><a href="./">Subject</a></td>
 </tr>
 <tr>
 <td><a href="../Demographics/">Demographics</a></td>
+<td><a href="../subject_id/">subject_id</a></td>
+<td>range</td>
+<td><a href="./">Subject</a></td>
+</tr>
+<tr>
+<td><a href="../Person/">Person</a></td>
 <td><a href="../subject_id/">subject_id</a></td>
 <td>range</td>
 <td><a href="./">Subject</a></td>
@@ -490,6 +466,12 @@
 <td><a href="./">Subject</a></td>
 </tr>
 <tr>
+<td><a href="../Sample/">Sample</a></td>
+<td><a href="../subject_id/">subject_id</a></td>
+<td>range</td>
+<td><a href="./">Subject</a></td>
+</tr>
+<tr>
 <td><a href="../Encounter/">Encounter</a></td>
 <td><a href="../subject_id/">subject_id</a></td>
 <td>range</td>
@@ -503,6 +485,24 @@
 </tr>
 <tr>
 <td><a href="../Assay/">Assay</a></td>
+<td><a href="../subject_id/">subject_id</a></td>
+<td>range</td>
+<td><a href="./">Subject</a></td>
+</tr>
+<tr>
+<td><a href="../SequencingAssay/">SequencingAssay</a></td>
+<td><a href="../subject_id/">subject_id</a></td>
+<td>range</td>
+<td><a href="./">Subject</a></td>
+</tr>
+<tr>
+<td><a href="../GenomicsAssay/">GenomicsAssay</a></td>
+<td><a href="../subject_id/">subject_id</a></td>
+<td>range</td>
+<td><a href="./">Subject</a></td>
+</tr>
+<tr>
+<td><a href="../TranscriptomicsAssay/">TranscriptomicsAssay</a></td>
 <td><a href="../subject_id/">subject_id</a></td>
 <td>range</td>
 <td><a href="./">Subject</a></td>
@@ -583,12 +583,13 @@
 <span class="w">    </span><span class="nt">identifier</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Subject</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">KFAliquot</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Subject</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Demographics</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Person</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FamilyRelationship</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FamilyMembership</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SubjectAssertion</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sample</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Encounter</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">File</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Assay</span>
@@ -647,6 +648,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Record</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AccessPolicy</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AccessPolicy</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">study_id</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">study_id</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">INCLUDE Global ID for the study</span>
@@ -658,6 +660,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Record</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">StudyMetadata</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Study</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 </code></pre></div>
 </details>

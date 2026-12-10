@@ -474,7 +474,7 @@
 
 
 <h1 id="enum-library-strand-enumlibrarystrand">Enum: Library Strand (EnumLibraryStrand)</h1>
-<p><em>Sequencing library strandedness, from kf_lib_data_ingest.common.constants.SEQUENCING.STRAND.</em></p>
+<p><em>Sequencing library strandedness, indicating whether the library is single-stranded, double-stranded, or unstranded.</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/carrollaboratory/kf-access-model/EnumLibraryStrand">kidsfirst:EnumLibraryStrand</a></p>
 <h2 id="permissible-values">Permissible Values</h2>
@@ -489,28 +489,22 @@
 </thead>
 <tbody>
 <tr>
-<td>first</td>
-<td>None</td>
-<td></td>
-<td>Title: First Stranded<br></td>
+<td>NCIT:C150427</td>
+<td>NCIT:C150427</td>
+<td>Non-directional sequencing, where the reads can map from either the transcrip...</td>
+<td>Title: Unstranded Library Sequencing<br></td>
 </tr>
 <tr>
-<td>second</td>
-<td>None</td>
-<td></td>
-<td>Title: Second Stranded<br></td>
+<td>NCIT:C150428</td>
+<td>NCIT:C150428</td>
+<td>Directional sequencing, where the first read (or the only read in case of sin...</td>
+<td>Title: First-strand Library Sequencing<br></td>
 </tr>
 <tr>
-<td>stranded</td>
-<td>None</td>
-<td></td>
-<td>Title: Stranded<br></td>
-</tr>
-<tr>
-<td>unstranded</td>
-<td>None</td>
-<td></td>
-<td>Title: Unstranded<br></td>
+<td>NCIT:C150426</td>
+<td>NCIT:C150426</td>
+<td>Directional sequencing, where the first read of the read pair (or in case of ...</td>
+<td>Title: Second-strand Library Sequencing<br></td>
 </tr>
 </tbody>
 </table>
@@ -537,23 +531,30 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EnumLibraryStrand</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sequencing library strandedness, from kf_lib_data_ingest.common.constants.SEQUENCING.STRAND.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sequencing library strandedness, indicating whether the library is single-stranded,</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">double-stranded, or unstranded.</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Library Strand</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/carrollaboratory/kf-access-model</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">permissible_values</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">first</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">first</span>
-<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">First Stranded</span>
-<span class="w">  </span><span class="nt">second</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">second</span>
-<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Second Stranded</span>
-<span class="w">  </span><span class="nt">stranded</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">stranded</span>
-<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Stranded</span>
-<span class="w">  </span><span class="nt">unstranded</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unstranded</span>
-<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Unstranded</span>
+<span class="w">  </span><span class="nt">NCIT:C150427</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C150427</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Non-directional sequencing, where the reads can map from either the</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">transcript strand or its complement.</span>
+<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C150427</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Unstranded Library Sequencing</span>
+<span class="w">  </span><span class="nt">NCIT:C150428</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C150428</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Directional sequencing, where the first read (or the only read in</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">case of single end reads) is from the complement strand.</span>
+<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C150428</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">First-strand Library Sequencing</span>
+<span class="w">  </span><span class="nt">NCIT:C150426</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C150426</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Directional sequencing, where the first read of the read pair (or</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in case of single end reads, the only read) is from the transcript strand.</span>
+<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C150426</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Second-strand Library Sequencing</span>
 </code></pre></div>
 </details>
 </div>
